@@ -2,25 +2,38 @@
 /**
  * TIZI BASE (https://tizibase.vip) — IndexNow URL Submission Script
  * Usage:
- *   INDEXNOW_KEY=<your-real-key> node scripts/indexnow/submit.mjs https://tizibase.vip/airport/recommend/
- *   INDEXNOW_KEY=<your-real-key> node scripts/indexnow/submit.mjs --from-sitemap
+ *   node scripts/indexnow/submit.mjs https://tizibase.vip/airport/recommend/
+ *   node scripts/indexnow/submit.mjs --from-sitemap
  *
- * Note:
- * - Never commit a real key into git. Never treat a placeholder key as production.
- * - Submitting to IndexNow notifies Bing/Yandex of URL changes; it does not guarantee immediate indexing.
+ * Key resolution:
+ *   1. process.env.INDEXNOW_KEY (if set)
+ *   2. Auto-detect public/<32-hex>.txt (public IndexNow verification file)
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const host = process.env.INDEXNOW_HOST || 'tizibase.vip';
-const key = (process.env.INDEXNOW_KEY || '').trim();
+
+function resolveKey() {
+  const envKey = (process.env.INDEXNOW_KEY || '').trim();
+  if (envKey && envKey !== 'YOUR_REAL_INDEXNOW_KEY') return envKey;
+  const publicDir = path.resolve(process.cwd(), 'public');
+  if (fs.existsSync(publicDir)) {
+    const match = fs.readdirSync(publicDir).find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
+    if (match) {
+      return fs.readFileSync(path.join(publicDir, match), 'utf-8').trim();
+    }
+  }
+  return '';
+}
+
+const key = resolveKey();
 const dryRun = process.argv.includes('--dry-run');
 const fromSitemap = process.argv.includes('--from-sitemap');
 
-if (!key || key === 'YOUR_REAL_INDEXNOW_KEY') {
-  console.error('[IndexNow] Missing real INDEXNOW_KEY environment variable.');
-  console.error('Generate a real key (e.g., `openssl rand -hex 16`), save it to `public/<key>.txt`, and set INDEXNOW_KEY.');
+if (!key) {
+  console.error('[IndexNow] Missing IndexNow key. Set INDEXNOW_KEY or place a 32-hex key file in public/<key>.txt.');
   process.exit(1);
 }
 
