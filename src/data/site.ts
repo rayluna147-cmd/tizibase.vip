@@ -4,9 +4,9 @@ export const SITE = {
   brandZh: '梯子基地',
   brandEn: 'TIZI BASE',
   taglineEn: 'CURATED NETWORK INDEX',
-  titleDefault: 'TIZI BASE｜梯子基地 — 专业网络资料库与机场索引',
+  titleDefault: '机场推荐｜2026稳定机场、性价比机场与选择指南 - 梯子基地',
   descriptionDefault:
-    '梯子基地（TIZI BASE）是面向中文用户的专业网络服务资料库与独立评测知识平台，覆盖机场品牌数据库、中转与专线线路百科、原生/住宅 IP 知识、代理协议参考及全平台客户端手册。',
+    '2026机场推荐指南，梯子基地整理机场品牌评测、套餐价格、线路类型、流量规则与客户端兼容信息，涵盖稳定机场与性价比机场筛选，支持Clash、小火箭、Windows、Mac、Android及Linux客户端，帮助用户按真实场景做出选择。',
   language: 'zh-CN',
   lastUpdated: '2026-12-06',
   ogImage: '/images/og-default.svg',

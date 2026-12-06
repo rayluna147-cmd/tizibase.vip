@@ -39,10 +39,11 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="hero-index__grid">
         <div class="hero-index__main fade-in">
           <div class="mono-label">TIZI BASE // {SITE.taglineEn} · HTTPS://TIZIBASE.VIP</div>
-          <h1 class="hero-index__title">网络服务与机场资料索引</h1>
+          <h1 class="hero-index__title">机场推荐：2026稳定机场、性价比机场与选择指南</h1>
           <p class="hero-index__subtitle">查找、比较、了解，再做选择。</p>
           <p class="hero-index__lead">
-            从机场品牌、套餐价格到线路类型、客户端和网络协议，整理实用的网络知识与选择参考。
+            本站提供 2026 机场推荐指南，围绕稳定机场选择、性价比机场核算、机场品牌评测与机场套餐对比，
+            系统梳理中转/BGP/IPLC/IEPL 线路类型分析与 Clash、小火箭等全平台客户端兼容知识，帮助用户按真实使用场景做出判断。
           </p>
 
           <form action="/search/" method="get" class="hero-search" role="search" aria-label="站内资料搜索">
@@ -112,8 +113,8 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">01 // AIRPORT RECOMMENDATION CENTER</span>
-          <h2 id="sec-airport" class="section-header__title">机场推荐中心</h2>
-          <p class="section-header__desc">按选购场景、稳定性、预算与客观对比方式快速定位核心指南。</p>
+          <h2 id="sec-airport" class="section-header__title">2026机场推荐与品牌选择指南</h2>
+          <p class="section-header__desc">按稳定机场、性价比机场、低价风险控制与多品牌套餐对比快速定位核心选购指南。</p>
         </div>
         <a href="/airport/" class="section-header__more">进入推荐总览 →</a>
       </div>
@@ -138,9 +139,9 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">02 // EXTENSIBLE BRAND DATABASE</span>
-          <h2 id="sec-brands" class="section-header__title">机场品牌资料数据库</h2>
+          <h2 id="sec-brands" class="section-header__title">机场品牌评测与套餐价格对比数据库</h2>
           <p class="section-header__desc">
-            统一数据结构驱动，支持按核实状态、线路、协议筛选与排序；首批预留 6 家名额，未来可无限扩展。
+            汇总已核实机场品牌原价套餐、月付/年付流量与专属优惠码，支持按套餐形态与价位筛选排序并无限扩展新品牌。
           </p>
         </div>
         <a href="/brands/" class="section-header__more">查看全部档案 →</a>
@@ -156,8 +157,8 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">03 // ROUTES & IP TECHNICAL DIRECTORY</span>
-          <h2 id="sec-routes" class="section-header__title">线路与 IP 技术目录</h2>
-          <p class="section-header__desc">拆解直连、BGP 中转、IPLC/IEPL 专线以及原生 IP、家宽 IP、住宅 IP 的技术差异。</p>
+          <h2 id="sec-routes" class="section-header__title">不同机场线路与 IP 类型有什么区别？</h2>
+          <p class="section-header__desc">拆解直连、BGP 中转、IPLC/IEPL 专线以及原生 IP、家宽 IP、住宅 IP 的技术差异与适用场景。</p>
         </div>
         <a href="/routes/relay/" class="section-header__more">阅读线路百科 →</a>
       </div>
@@ -221,8 +222,8 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">04 // CLIENT ENCYCLOPEDIA</span>
-          <h2 id="sec-clients" class="section-header__title">代理客户端资料库</h2>
-          <p class="section-header__desc">明确区分 GUI 客户端与代理内核，标注真实维护状态与订阅格式兼容性。</p>
+          <h2 id="sec-clients" class="section-header__title">Clash、小火箭与各平台客户端指南</h2>
+          <p class="section-header__desc">明确区分 GUI 客户端与代理内核，标注真实维护状态与机场订阅格式兼容性。</p>
         </div>
         <a href="/clients/" class="section-header__more">全部 10 款客户端 →</a>
       </div>
@@ -282,7 +283,7 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">05 // PROTOCOL SPECIFICATION INDEX</span>
-          <h2 id="sec-protocols" class="section-header__title">代理协议知识库</h2>
+          <h2 id="sec-protocols" class="section-header__title">机场套餐价格、流量规则与协议对比</h2>
           <p class="section-header__desc">对比 SS、SSR、V2Ray (VMess/VLESS)、Trojan 与 sing-box 协议生态的传输与加密特性。</p>
         </div>
         <a href="/protocol/compare/" class="section-header__more">协议综合对比表 →</a>
@@ -325,7 +326,7 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">06 // OPERATING SYSTEMS & DEVICES</span>
-          <h2 id="sec-platforms" class="section-header__title">设备与操作系统专题</h2>
+          <h2 id="sec-platforms" class="section-header__title">Windows、Mac、Android、iOS 与 Linux 客户端教程</h2>
           <p class="section-header__desc">针对五大主流桌面与移动系统，整理客户端选型、代理模式与权限配置规范。</p>
         </div>
         <a href="/guides/" class="section-header__more">全部系统教程 →</a>
@@ -355,7 +356,7 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
           <div class="section-header">
             <div class="section-header__left">
               <span class="mono-label">07 // REVIEWS & METHODOLOGY</span>
-              <h2 class="section-header__title">评测与比较</h2>
+              <h2 class="section-header__title">如何判断机场的稳定性与评测方法？</h2>
             </div>
             <a href="/reviews/" class="section-header__more">评测中心 →</a>
           </div>
@@ -373,7 +374,7 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
           <div class="section-header">
             <div class="section-header__left">
               <span class="mono-label">08 // KNOWLEDGE & DIAGNOSTICS</span>
-              <h2 class="section-header__title">网络知识与故障诊断</h2>
+              <h2 class="section-header__title">机场推荐常见问题与故障诊断</h2>
             </div>
             <a href="/troubleshooting/" class="section-header__more">排查中心 →</a>
           </div>
@@ -398,7 +399,7 @@ const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
       <div class="section-header">
         <div class="section-header__left">
           <span class="mono-label">09 // LATEST PUBLISHED INDEX</span>
-          <h2 id="sec-latest" class="section-header__title">最新更新文章</h2>
+          <h2 id="sec-latest" class="section-header__title">最新机场评测与网络技术文章</h2>
           <p class="section-header__desc">动态读取全站内容集合，按最近核实与更新时间排序。</p>
         </div>
         <a href="/sitemap/" class="section-header__more">全部 {allArticles.length} 篇索引 →</a>
