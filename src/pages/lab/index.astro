@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '评测方法与实验室', href: '/lab/' },
+];
+---
+
+<BaseLayout
+  title="评测方法与证据体系｜TIZI BASE 实验室规范"
+  description="公开说明 TIZI BASE 梯子基地的六类资料来源分级、机场测速局限、测试环境要求与商业推广分离机制。"
+  canonicalPath="/lab/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">评测方法与实验室</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">EVALUATION LAB // METHODOLOGY & EVIDENCE STANDARD</span>
+      <h1>评测方法与证据体系</h1>
+      <p>
+        任何网络服务的表现都会随运营商策略、时间段与负载波动而变化。本站拒绝“一张凌晨测速图定终身”的做法，
+        建立可追溯、分级别的证据记录规范。
+      </p>
+    </header>
+
+    <section id="evidence-system" class="lab-section">
+      <h2>一、六类资料来源分级标准</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>代码</th>
+              <th>来源类型</th>
+              <th>定义与适用范围</th>
+              <th>采信边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">official</td>
+              <td><strong>1. 官方资料</strong></td>
+              <td>服务商官网套餐页、官方文档、GitHub 开源仓库发布的原始参数</td>
+              <td>仅代表官方宣称规格，不自动等同于实际晚高峰表现</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">user_provided</td>
+              <td><strong>2. 用户提供资料</strong></td>
+              <td>站点运营方或读者提交的套餐清单、推广地址与账单快照</td>
+              <td>入库前核对基本字段一致性，标注采集日期</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">third_party</td>
+              <td><strong>3. 第三方公开资料</strong></td>
+              <td>开源社区、技术文档或公开可查的 ASN/IP 数据库信息</td>
+              <td>必须标注出处并交叉核实，不直接照搬他人主观榜单</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">historical_test</td>
+              <td><strong>4. 历史测试记录</strong></td>
+              <td>超过 30 天未复测的既有测试数据</td>
+              <td>必须明确标注数据周期，禁止冒充实时数据</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">independent_test</td>
+              <td><strong>5. 本站独立测试</strong></td>
+              <td>本站按统一测试环境在非高峰与晚高峰采集的实测样本</td>
+              <td>需披露测试时间、本地带宽、运营商、样本量与局限</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">unverified</td>
+              <td><strong>6. 待核实信息</strong></td>
+              <td>尚未完成核实或缺少原始凭证的字段</td>
+              <td>页面显式标注“待核实”，草稿品牌不进入公开排行榜</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lab-section">
+      <h2>二、独立实测必须披露的 7 项元数据</h2>
+      <div class="prose">
+        <ol>
+          <li><strong>测试条件</strong>：明确使用单线程还是多线程、测试目标节点地区与协议组合。</li>
+          <li><strong>测试时间</strong>：严格区分工作日白天、晚高峰（20:00–23:30）与凌晨低负载时段。</li>
+          <li><strong>测试环境</strong>：记录本地宽带运营商（电信/联通/移动）、地理区域与客户端内核版本。</li>
+          <li><strong>数据来源</strong>：注明账号为自购样本还是厂商提供测试账号。</li>
+          <li><strong>测试样本</strong>：避免单次瞬时峰值，至少统计连续多轮采样中位数。</li>
+          <li><strong>数据局限</strong>：如实说明地区路由差异、运营商临时抖动与流媒体解锁的时效性。</li>
+          <li><strong>客观结论</strong>：结论仅针对所测时间窗口内的表现，不作永久稳定性承诺。</li>
+        </ol>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-8); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .lab-section { margin-bottom: var(--space-10); }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+</style>

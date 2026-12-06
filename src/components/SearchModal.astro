@@ -1,0 +1,239 @@
+---
+import { HOT_KEYWORDS } from '@data/site';
+---
+
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+  <div class="search-modal__backdrop" data-close-search></div>
+  <div class="search-modal__panel">
+    <div class="search-modal__header">
+      <span id="search-modal-title" class="mono-label">SEARCH INDEX // 全站资料检索</span>
+      <button type="button" class="btn btn--sm" data-close-search aria-label="关闭搜索">ESC 关闭</button>
+    </div>
+
+    <form action="/search/" method="get" class="search-modal__form" id="modal-search-form">
+      <input
+        type="search"
+        name="q"
+        id="modal-search-input"
+        class="search-modal__input"
+        placeholder="输入关键词：机场推荐、Clash Verge、IEPL、原生IP、Shadowrocket..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn--primary">搜索</button>
+    </form>
+
+    <div id="modal-search-suggestions" class="search-modal__results">
+      <div class="search-modal__hint">热门索引关键词：</div>
+      <div class="search-modal__chips">
+        {
+          HOT_KEYWORDS.map((kw) => (
+            <a href={kw.href} class="tag">
+              {kw.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vh var(--space-4) var(--space-6);
+  }
+
+  .search-modal[hidden] {
+    display: none;
+  }
+
+  .search-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(32, 39, 45, 0.42);
+  }
+
+  .search-modal__panel {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-5);
+    z-index: 1;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .search-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+  }
+
+  .search-modal__form {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .search-modal__input {
+    flex: 1;
+    padding: 0.62rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    border-radius: var(--radius-xs);
+  }
+
+  .search-modal__hint {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .search-modal__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  :global(.modal-hit) {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-main);
+  }
+
+  :global(.modal-hit:hover) {
+    background: var(--bg-surface-hover);
+  }
+
+  :global(.modal-hit__title) {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    margin-bottom: 0.2rem;
+  }
+
+  :global(.modal-hit__excerpt) {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  const modal = document.getElementById('search-modal');
+  const openBtn = document.getElementById('open-search-btn');
+  const input = document.getElementById('modal-search-input') as HTMLInputElement | null;
+  const resultsBox = document.getElementById('modal-search-suggestions');
+  let pagefindInstance: any = null;
+  let quickIndex: Array<{ title: string; url: string; desc: string; keywords: string }> | null = null;
+
+  async function ensureQuickIndex() {
+    if (quickIndex) return quickIndex;
+    try {
+      const res = await fetch('/search-index.json');
+      if (res.ok) quickIndex = await res.json();
+    } catch {
+      quickIndex = [];
+    }
+    return quickIndex || [];
+  }
+
+  async function ensurePagefind() {
+    if (pagefindInstance) return pagefindInstance;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefindInstance = await import(/* @vite-ignore */ pfPath);
+      await pagefindInstance.init();
+    } catch {
+      pagefindInstance = null;
+    }
+    return pagefindInstance;
+  }
+
+  function openModal() {
+    if (!modal) return;
+    modal.removeAttribute('hidden');
+    input?.focus();
+    ensureQuickIndex();
+  }
+
+  function closeModal() {
+    modal?.setAttribute('hidden', '');
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  modal?.querySelectorAll('[data-close-search]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      openModal();
+    } else if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+      closeModal();
+    }
+  });
+
+  let debounceTimer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(async () => {
+      const q = input.value.trim();
+      if (!resultsBox) return;
+      if (!q) return;
+
+      const pf = await ensurePagefind();
+      if (pf) {
+        const search = await pf.search(q);
+        const top = await Promise.all(search.results.slice(0, 6).map((r: any) => r.data()));
+        if (top.length) {
+          resultsBox.innerHTML =
+            top
+              .map(
+                (item: any) =>
+                  `<a class="modal-hit" href="${item.url}"><div class="modal-hit__title">${item.meta?.title || item.url}</div><div class="modal-hit__excerpt">${item.excerpt}</div></a>`,
+              )
+              .join('') +
+            `<div style="margin-top:0.75rem"><a class="btn btn--sm" href="/search/?q=${encodeURIComponent(q)}">查看全部 ${search.results.length} 条结果 →</a></div>`;
+          return;
+        }
+      }
+
+      // Fallback instant suggestion from /search-index.json (works in dev & static)
+      const list = await ensureQuickIndex();
+      const lower = q.toLowerCase();
+      const hits = list
+        .filter(
+          (item) =>
+            item.title.toLowerCase().includes(lower) ||
+            item.desc.toLowerCase().includes(lower) ||
+            item.keywords.toLowerCase().includes(lower),
+        )
+        .slice(0, 6);
+
+      if (hits.length) {
+        resultsBox.innerHTML =
+          hits
+            .map(
+              (h) =>
+                `<a class="modal-hit" href="${h.url}"><div class="modal-hit__title">${h.title}</div><div class="modal-hit__excerpt">${h.desc}</div></a>`,
+            )
+            .join('') +
+          `<div style="margin-top:0.75rem"><a class="btn btn--sm" href="/search/?q=${encodeURIComponent(q)}">在搜索页查看全部结果 →</a></div>`;
+      } else {
+        resultsBox.innerHTML = `<div class="search-modal__hint">未找到与“${q.replace(/</g, '&lt;')}”直接匹配的条目，按回车进入全站搜索页。</div>`;
+      }
+    }, 150);
+  });
+</script>

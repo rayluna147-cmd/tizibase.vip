@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getPublishedBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildCanonical } from '@utils/seo';
+
+const brands = getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场评测中心', href: '/reviews/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: '机场深度评测中心｜TIZI BASE 梯子基地',
+    description: '按最新综合排位收录光年梯、极连云、快狸、速界、边缘节点、可信云等独立品牌深度测评文章，持续扩展更多新品牌。',
+    canonicalUrl: buildCanonical('/reviews/'),
+    items: brands.map((b) => ({ name: `${b.brandName} 深度测评`, href: b.reviewUrl || `/brands/${b.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout
+  title="机场评测中心｜首批 6 家品牌深度测评与排名拆解（持续扩展）"
+  description="按光年梯第 1、极连云第 2、快狸第 3、速界第 4、边缘节点第 5、可信云第 6 的顺序，逐家拆解原价套餐、优惠码与真实排位原因，并支持无限新增后续品牌测评。"
+  canonicalPath="/reviews/"
+  jsonLd={jsonLd}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">机场评测中心</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">REVIEWS // RANKED DEEP-DIVE ARCHIVE</span>
+      <h1>机场深度评测中心</h1>
+      <p>
+        本栏目按当前综合推荐排位收录各家品牌的独立深度测评（每篇约 5,000 字），如实说明排位逻辑、打折前原价套餐账目、优惠码用法以及尚未完成实测的技术边界。
+        数据库与评测列表均支持无限新增后续合作或观察品牌。
+      </p>
+    </header>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>排位</th>
+            <th>品牌</th>
+            <th>起步月付 / 特色年付</th>
+            <th>专属优惠码</th>
+            <th>排位核心原因</th>
+            <th>深度测评</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            brands.map((b) => (
+              <tr>
+                <td class="mono-cell"><strong>#{b.commercialPriority}</strong></td>
+                <td><a href={`/brands/${b.slug}/`}><strong>{b.brandName}</strong></a></td>
+                <td class="mono-cell">
+                  ¥{b.monthlyPrice}/月起
+                  {b.annualPrice && <div class="sub">年付小包 ¥{b.annualPrice}/年</div>}
+                </td>
+                <td class="mono-cell"><code>{b.couponCode}</code></td>
+                <td class="sub">{b.brandPosition}</td>
+                <td>
+                  <div class="btn-row">
+                    <a href={b.reviewUrl} class="btn btn--sm btn--primary">阅读测评 →</a>
+                    <a href={b.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn btn--sm">官网直达</a>
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+  .sub { font-size: var(--text-xs); color: var(--text-secondary); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+</style>

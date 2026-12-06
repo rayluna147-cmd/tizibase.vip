@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandDatabaseExplorer from '@components/BrandDatabaseExplorer.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildCanonical } from '@utils/seo';
+
+const brands = getAllBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场品牌数据库', href: '/brands/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: '机场品牌资料数据库｜TIZI BASE 梯子基地',
+    description: '无限扩展的机场品牌结构化数据库，提供套餐、价格、线路类型、协议兼容性与资料来源核实状态。',
+    canonicalUrl: buildCanonical('/brands/'),
+    items: brands.map((b) => ({ name: b.brandName, href: `/brands/${b.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout
+  title="机场品牌资料数据库"
+  description="TIZI BASE 梯子基地机场品牌数据库：统一记录套餐、价格、月流量、线路类型、协议支持与证据来源，支持按线路与协议筛选排序并无限扩展新品牌。"
+  canonicalPath="/brands/"
+  jsonLd={jsonLd}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">机场品牌数据库</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">BRAND DATABASE // EXTENSIBLE REGISTRY</span>
+      <h1>机场品牌资料数据库</h1>
+      <p>
+        本数据库采用与页面解耦的独立 JSON 记录架构（<code>src/data/brands/records/*.json</code>）。
+        首批建立 6 个标准品牌名额，未来可无限新增品牌，所有排行榜、对比工具与详情页自动读取更新。
+      </p>
+    </header>
+
+    <BrandDatabaseExplorer />
+
+    <section class="schema-guide" aria-labelledby="how-to-extend">
+      <h2 id="how-to-extend">数据库扩展与资料核实规则</h2>
+      <div class="rules-grid">
+        <div class="rule-cell">
+          <h3>1. 商业顺序与客观评测分离</h3>
+          <p>
+            商业推广优先级（<code>commercialPriority</code>）仅用于标识合作展示位，商业链接标注 <code>rel="sponsored"</code>；客观性能与稳定度独立记录，不因商业合作给予虚高评价。
+          </p>
+        </div>
+        <div class="rule-cell">
+          <h3>2. 固定直白套餐展示</h3>
+          <p>
+            套餐价格与流量严格按品牌数据库原始字段直出，不做黑箱智能匹配或擅自改价；所有字段均标注采集日期与来源类型。
+          </p>
+        </div>
+        <div class="rule-cell">
+          <h3>3. 草稿隔离机制</h3>
+          <p>
+            缺少真实资料的品牌默认标记为 <code>draft</code>，不进入公开排行榜与 XML Sitemap，确保每条公开记录均可核查。
+          </p>
+        </div>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+  .page-head {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-base);
+    margin-bottom: var(--space-6);
+  }
+  .page-head p {
+    max-width: 780px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .schema-guide {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-base);
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .rule-cell {
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    padding: var(--space-5);
+  }
+  .rule-cell h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+  .rule-cell p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  @media (max-width: 820px) {
+    .rules-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

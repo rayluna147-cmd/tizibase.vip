@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@utils/seo';
+
+const faqs = [
+  {
+    q: 'TIZI BASE（梯子基地）是机场服务商吗？VIP 代表付费会员吗？',
+    a: '不是。TIZI BASE 是独立的网络服务资料库与技术知识平台，不直接运营节点，也不设会员注册与付费墙。域名中的 VIP 仅用于表达精选资料索引的品牌定位，不代表付费特权，也不暗示任何机场的官方授权或服务质量担保。',
+  },
+  {
+    q: '新手第一次选择机场，最应该关注哪三件事？',
+    a: '第一，优先选择月付或季付，控制单一服务商的资金风险；第二，根据日常用途匹配线路（日常文档与视频选优质 BGP 中转，低延迟与晚高峰重载选 IPLC/IEPL 专线）；第三，确认服务商原生支持当前活跃维护的客户端（如 Clash Verge Rev、Shadowrocket、v2rayNG 或 sing-box）。',
+  },
+  {
+    q: '节点名称后面标注的 0.5x、1x、2x 倍率是什么意思？',
+    a: '倍率是指该节点消耗套餐流量的换算系数。例如使用 2x 倍率节点下载 1GB 数据，套餐余额会扣除 2GB；使用 0.5x 节点下载 1GB 则仅扣除 0.5GB。高成本专线或特殊落地节点通常倍率较高。',
+  },
+  {
+    q: 'Clash for Windows 还能继续使用吗？',
+    a: 'Clash for Windows（CFW）已于 2023 年底停止维护。虽然旧安装包在部分老订阅上仍可运行，但不再修复安全漏洞且无法支持 Hysteria2、VLESS Reality 等新协议。建议桌面端用户迁移至仍在活跃维护的 Clash Verge Rev（Mihomo 内核）或 V2RayN。',
+  },
+  {
+    q: '为什么同一家机场，白天很快但晚上 9 点以后明显变慢？',
+    a: '晚间 20:00–23:30 是国际出口宽带使用高峰期。公网直连或超售严重的普通中转节点容易在此时段触发运营商国际出口拥堵与 QoS 丢包。改善方式包括选择冗余充足的 BGP 多线入口、低超售的 IPLC/IEPL 专线，或在客户端切换冷门地区节点。',
+  },
+  {
+    q: '使用 ChatGPT、Claude 或 Gemini 对机场节点有什么特殊要求？',
+    a: 'AI 平台主要校验出口 IP 的地区合规性与风控洁净度。香港节点通常不在多数欧美 AI 服务支持列表内，应优先选择日本、新加坡、美国或欧洲且 IP 污点较低（如原生 IP 或洁净 ISP 落地）的节点，并避免短时间内频繁跨国切换出口。',
+  },
+  {
+    q: '为什么品牌数据库中的首批 6 家品牌目前显示为待配置草稿？',
+    a: '依据本站真实资料原则，严禁伪造品牌名、套餐价格、推广链接或测速结果。在运营方导入真实核实资料前，这 6 个名额保持 draft 状态且不进入公开排行榜；补充真实数据后即可自动公开，并支持无限扩展更多品牌。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '常见问题 FAQ', href: '/faq/' },
+];
+---
+
+<BaseLayout
+  title="常见问题 FAQ｜机场选购、客户端、订阅与站点说明"
+  description="汇总 TIZI BASE 梯子基地高频问答：站点定位、新手机场选购原则、流量倍率、Clash 迁移、晚高峰卡顿与 AI 节点要求。"
+  canonicalPath="/faq/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs), buildFaqJsonLd(faqs)]}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">常见问题 FAQ</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">FREQUENTLY ASKED QUESTIONS</span>
+      <h1>常见问题汇总</h1>
+      <p>围绕机场选购、代理协议、客户端迁移、网络故障与本站资料规范整理核心解答。</p>
+    </header>
+
+    <div class="faq-list">
+      {
+        faqs.map((item) => (
+          <details class="faq-item" open>
+            <summary>{item.q}</summary>
+            <div class="faq-item__body">{item.a}</div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); max-width: 880px; }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { color: var(--text-secondary); margin: 0; }
+</style>

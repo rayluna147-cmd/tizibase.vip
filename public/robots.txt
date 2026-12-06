@@ -1,0 +1,10 @@
+# TIZI BASE (https://tizibase.vip)
+# Production robots.txt — allows indexing of public content.
+# Note: Preview deployments (*.pages.dev) should apply X-Robots-Tag: noindex.
+
+User-agent: *
+Allow: /
+Disallow: /draft/
+Disallow: /pagefind/
+
+Sitemap: https://tizibase.vip/sitemap-index.xml

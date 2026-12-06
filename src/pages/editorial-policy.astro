@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '编辑原则', href: '/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="编辑原则与内容核查规范｜TIZI BASE 梯子基地"
+  description="公开 TIZI BASE 梯子基地的编辑独立性、事实核查、历史停更软件标注与资料更新周期规范。"
+  canonicalPath="/editorial-policy/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">编辑原则</span>
+    </nav>
+
+    <div class="prose">
+      <span class="mono-label">EDITORIAL POLICY</span>
+      <h1>编辑原则与内容核查规范</h1>
+      <h2>1. 真实性优先，拒绝编造</h2>
+      <p>
+        所有品牌价格、流量额度、线路类型与测速记录均需注明来源类型。未实际验证的信息统一标记为“待核实”，
+        未执行独立测试的品牌严禁标注“本站实测”或展示虚构测速图。
+      </p>
+      <h2>2. 技术实体与版本状态准确</h2>
+      <p>
+        我们严格区分客户端 GUI 与底层代理内核（例如区分 Clash Verge Rev 与 Mihomo 内核）。对于已停止维护的历史项目
+        （如 Clash for Windows、SSR 上游），均在正文显著位置标注停更状态并给出迁移建议。
+      </p>
+      <h2>3. 一意图一专题，拒绝重复堆砌</h2>
+      <p>
+        每个核心搜索意图对应一篇完整、结构清晰的专题文档，同义词与拼写变体（如 Android/安卓、小火箭/Shadowrocket、Linux/liunx）
+        通过规范 URL 或 301 重定向统一归口，不为了覆盖词表批量制造低质量重复页面。
+      </p>
+      <h2>4. 持续更新与历史归档</h2>
+      <p>
+        每篇文章均公开标注发布日期与最近更新日期。若历史资料超过复核周期，将在证据状态中显式注明为历史归档记录。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+</style>

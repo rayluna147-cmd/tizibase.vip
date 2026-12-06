@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { PLATFORM_CATALOG } from '@data/platforms';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const guideArticles = await getCollection(
+  'articles',
+  ({ data }) => !data.draft && (data.category === 'platform' || data.category === 'use-cases' || data.category === 'knowledge'),
+);
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '网络教程与系统指南', href: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="网络教程中心｜全平台客户端配置、AI 访问与新手入门"
+  description="面向 Windows、Mac、Android、iOS 与 Linux 用户的代理客户端教程、订阅配置、AI 应用访问、流媒体解锁与网络基础入门指南。"
+  canonicalPath="/guides/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">网络教程</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">GUIDES & PLATFORMS // PRACTICAL MANUALS</span>
+      <h1>网络教程与操作系统指南</h1>
+      <p>从操作系统选型到订阅导入、分流规则、AI 与流媒体场景，按步骤整理可复现的配置方法。</p>
+    </header>
+
+    <h2>按操作系统快速进入</h2>
+    <div class="os-grid">
+      {
+        PLATFORM_CATALOG.map((p) => (
+          <a href={p.href} class="os-card">
+            <span class="mono-label">{p.name}</span>
+            <h3>{p.zhName}</h3>
+            <p>{p.summary}</p>
+            <div class="os-meta">推荐：{p.recommendedClients.join(' / ')}</div>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 style="margin-top: var(--space-10);">场景专题与基础知识索引</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>栏目</th>
+            <th>文章标题</th>
+            <th>核心关键词</th>
+            <th>更新时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            guideArticles.map((a) => (
+              <tr>
+                <td><span class="tag">{a.data.sectionLabel}</span></td>
+                <td><a href={a.data.routePath}><strong>{a.data.title}</strong></a></td>
+                <td class="sub">{a.data.primaryKeyword}</td>
+                <td class="mono-cell">{a.data.updatedAt}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .os-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--border-base); border-left: 1px solid var(--border-base); }
+  .os-card { padding: var(--space-4); border-right: 1px solid var(--border-base); border-bottom: 1px solid var(--border-base); background: var(--bg-surface); color: var(--text-main); display: flex; flex-direction: column; gap: var(--space-2); }
+  .os-card:hover { background: var(--bg-surface-hover); }
+  .os-card h3 { margin: 0; font-size: var(--text-base); }
+  .os-card p { margin: 0; font-size: var(--text-xs); color: var(--text-secondary); flex: 1; }
+  .os-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+  .sub { font-size: var(--text-xs); color: var(--text-secondary); }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); }
+  @media (max-width: 960px) { .os-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .os-grid { grid-template-columns: 1fr; } }
+</style>

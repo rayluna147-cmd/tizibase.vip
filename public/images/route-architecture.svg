@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="直连、BGP中转与IPLC/IEPL专线网络链路对比示意图">
+  <rect width="880" height="320" fill="#F7F8F9"/>
+  <rect x="1" y="1" width="878" height="318" fill="none" stroke="#D6DCE0" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="ui-monospace, monospace" font-size="12" fill="#617A8A">FIG 01 // NETWORK ROUTE TOPOLOGY COMPARISON</text>
+  <text x="856" y="34" font-family="ui-monospace, monospace" font-size="11" fill="#20272D" opacity="0.55" text-anchor="end">tizibase.vip</text>
+  <line x1="24" y1="48" x2="856" y2="48" stroke="#D6DCE0" stroke-width="1"/>
+
+  <!-- Row 1: Direct -->
+  <text x="24" y="96" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#20272D">1. 公网直连</text>
+  <text x="24" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#617A8A">Direct Route</text>
+  <rect x="155" y="76" width="110" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="210" y="103" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">本地设备</text>
+  <line x1="265" y1="98" x2="545" y2="98" stroke="#617A8A" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="405" y="90" font-family="system-ui, sans-serif" font-size="12" fill="#617A8A" text-anchor="middle">公网国际出口（易受晚高峰拥堵影响）</text>
+  <rect x="545" y="76" width="130" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="610" y="103" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">境外落地节点</text>
+  <line x1="675" y1="98" x2="735" y2="98" stroke="#20272D" stroke-width="1.2"/>
+  <rect x="735" y="76" width="120" height="44" rx="2" fill="#EAECEF" stroke="#D6DCE0" stroke-width="1.2"/>
+  <text x="795" y="103" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">目标服务</text>
+
+  <!-- Row 2: Relay / BGP -->
+  <text x="24" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#20272D">2. BGP 中转</text>
+  <text x="24" y="200" font-family="ui-monospace, monospace" font-size="11" fill="#617A8A">Domestic Relay</text>
+  <rect x="155" y="162" width="110" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="210" y="189" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">本地设备</text>
+  <line x1="265" y1="184" x2="345" y2="184" stroke="#20272D" stroke-width="1.5"/>
+  <rect x="345" y="162" width="135" height="44" rx="2" fill="#F1F3F4" stroke="#617A8A" stroke-width="1.6"/>
+  <text x="412" y="189" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">国内 BGP 入口</text>
+  <line x1="480" y1="184" x2="545" y2="184" stroke="#617A8A" stroke-width="1.8"/>
+  <rect x="545" y="162" width="130" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="610" y="189" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">境外落地节点</text>
+  <line x1="675" y1="184" x2="735" y2="184" stroke="#20272D" stroke-width="1.2"/>
+  <rect x="735" y="162" width="120" height="44" rx="2" fill="#EAECEF" stroke="#D6DCE0" stroke-width="1.2"/>
+  <text x="795" y="189" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">目标服务</text>
+
+  <!-- Row 3: IPLC / IEPL -->
+  <text x="24" y="268" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#20272D">3. IPLC / IEPL</text>
+  <text x="24" y="286" font-family="ui-monospace, monospace" font-size="11" fill="#617A8A">Private Leased</text>
+  <rect x="155" y="248" width="110" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="210" y="275" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">本地设备</text>
+  <line x1="265" y1="270" x2="345" y2="270" stroke="#20272D" stroke-width="1.5"/>
+  <rect x="345" y="248" width="135" height="44" rx="2" fill="#617A8A" stroke="#617A8A" stroke-width="1.5"/>
+  <text x="412" y="275" font-family="system-ui, sans-serif" font-size="13" fill="#F1F3F4" text-anchor="middle">内网专线隧道</text>
+  <line x1="480" y1="270" x2="545" y2="270" stroke="#20272D" stroke-width="2.2"/>
+  <rect x="545" y="248" width="130" height="44" rx="2" fill="#F1F3F4" stroke="#20272D" stroke-width="1.2"/>
+  <text x="610" y="275" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">境外落地节点</text>
+  <line x1="675" y1="270" x2="735" y2="270" stroke="#20272D" stroke-width="1.2"/>
+  <rect x="735" y="248" width="120" height="44" rx="2" fill="#EAECEF" stroke="#D6DCE0" stroke-width="1.2"/>
+  <text x="795" y="275" font-family="system-ui, sans-serif" font-size="13" fill="#20272D" text-anchor="middle">目标服务</text>
+</svg>

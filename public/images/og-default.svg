@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="TIZI BASE 梯子基地 - 专业网络资料库与机场索引">
+  <rect width="1200" height="630" fill="#F1F3F4"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#D6DCE0" stroke-width="2"/>
+  <line x1="48" y1="140" x2="1152" y2="140" stroke="#D6DCE0" stroke-width="1.5"/>
+  <line x1="48" y1="500" x2="1152" y2="500" stroke="#D6DCE0" stroke-width="1.5"/>
+  <rect x="88" y="74" width="44" height="44" rx="3" fill="#F1F3F4" stroke="#20272D" stroke-width="2"/>
+  <text x="110" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#20272D" text-anchor="middle">TB</text>
+  <text x="148" y="102" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#20272D" letter-spacing="2">TIZI BASE</text>
+  <text x="305" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#617A8A" letter-spacing="1.5">CURATED NETWORK INDEX</text>
+  <text x="1112" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#617A8A" text-anchor="end">tizibase.vip</text>
+  <text x="88" y="255" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="60" font-weight="700" fill="#20272D">梯子基地｜网络服务资料索引</text>
+  <text x="88" y="330" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#617A8A">查找、比较、了解，再做选择。</text>
+  <text x="88" y="395" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#20272D" opacity="0.78">机场品牌数据库 · 线路与 IP 百科 · 代理协议参考 · 全平台客户端手册</text>
+  <text x="88" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#617A8A">INDEX // BRANDS / ROUTES / IP / PROTOCOLS / CLIENTS / PLATFORMS</text>
+  <text x="1112" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#20272D" opacity="0.65" text-anchor="end">HTTPS://TIZIBASE.VIP</text>
+</svg>

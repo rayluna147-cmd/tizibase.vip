@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于本站', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于本站｜TIZI BASE 梯子基地"
+  description="了解梯子基地（TIZI BASE，https://tizibase.vip）的网站定位、六大知识体系与长期运营原则。"
+  canonicalPath="/about/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">关于本站</span>
+    </nav>
+
+    <div class="prose">
+      <span class="mono-label">ABOUT // TIZI BASE</span>
+      <h1>关于梯子基地（TIZI BASE）</h1>
+      <p>
+        <strong>梯子基地（TIZI BASE）</strong>，正式域名为 <code>{SITE.url}</code>，是一个面向中文用户的专业网络服务目录、
+        机场品牌数据库与网络技术知识平台。
+      </p>
+      <h2>我们的定位</h2>
+      <p>
+        我们希望让每一位用户都能先<strong>查找、比较、了解，再做选择</strong>。围绕这一目标，本站持续建设六大知识体系：
+        机场推荐中心、无限扩展机场品牌数据库、线路与 IP 技术百科、代理协议百科、全平台客户端手册以及网络故障诊断中心。
+      </p>
+      <h2>重要声明</h2>
+      <ul>
+        <li>本站不是付费会员网站，不设会员注册与付费墙。</li>
+        <li>本站不是任何机场的官方网站，不暗示任何品牌官方授权。</li>
+        <li>域名中的 VIP 代表“精选、结构化、专业资料索引”，不构成对第三方服务质量的保证。</li>
+        <li>本站坚持长期内容价值，拒绝沦为纯广告推广页。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+</style>

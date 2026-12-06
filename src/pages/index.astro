@@ -1,0 +1,836 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandDatabaseExplorer from '@components/BrandDatabaseExplorer.astro';
+import { HOT_KEYWORDS, SITE } from '@data/site';
+import { ROUTE_CATALOG } from '@data/routes';
+import { PROTOCOL_CATALOG } from '@data/protocols';
+import { CLIENT_CATALOG } from '@data/clients';
+import { PLATFORM_CATALOG } from '@data/platforms';
+import { getAllBrands } from '@data/brands';
+
+const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt),
+);
+
+const latestArticles = allArticles.slice(0, 12);
+const brandCount = getAllBrands().length;
+
+const airportIndexLinks = [
+  { code: '01', title: '机场推荐完整指南', href: '/airport/recommend/', meta: '核心支柱 · 选购框架' },
+  { code: '02', title: '梯子推荐完整指南', href: '/ladder/recommend/', meta: '新手场景 · 方案拆解' },
+  { code: '03', title: '机场排行榜', href: '/airport/ranking/', meta: '公开核实索引 · 评分标准' },
+  { code: '04', title: '机场深度评测', href: '/reviews/', meta: '实测档案 · 历史记录' },
+  { code: '05', title: '机场对比工具', href: '/airport/compare/', meta: '交互横评 · 套餐与线路' },
+  { code: '06', title: '性价比机场', href: '/airport/value/', meta: '单GB成本 · 价格区间' },
+  { code: '07', title: '便宜机场', href: '/airport/cheap/', meta: '低价筛选 · 风险提示' },
+  { code: '08', title: '稳定机场', href: '/airport/stable/', meta: '晚高峰 · 多入口容灾' },
+  { code: '09', title: '机场选购指南', href: '/airport/selection-guide/', meta: '月付原则 · 决策清单' },
+];
+
+const routeItems = ROUTE_CATALOG.filter((r) => r.category === 'route');
+const ipItems = ROUTE_CATALOG.filter((r) => r.category === 'ip');
+---
+
+<BaseLayout title={SITE.titleDefault} description={SITE.descriptionDefault} canonicalPath="/">
+  <!-- Section 1: Search-First Technical Index Hero -->
+  <section class="hero-index">
+    <div class="container">
+      <div class="hero-index__grid">
+        <div class="hero-index__main fade-in">
+          <div class="mono-label">TIZI BASE // {SITE.taglineEn} · HTTPS://TIZIBASE.VIP</div>
+          <h1 class="hero-index__title">网络服务与机场资料索引</h1>
+          <p class="hero-index__subtitle">查找、比较、了解，再做选择。</p>
+          <p class="hero-index__lead">
+            从机场品牌、套餐价格到线路类型、客户端和网络协议，整理实用的网络知识与选择参考。
+          </p>
+
+          <form action="/search/" method="get" class="hero-search" role="search" aria-label="站内资料搜索">
+            <label for="hero-search-input" class="sr-only">搜索机场、线路、客户端或协议资料</label>
+            <input
+              id="hero-search-input"
+              type="search"
+              name="q"
+              placeholder="检索品牌、线路（IEPL/BGP）、客户端（Clash Verge/小火箭）、协议或故障..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--primary">检索资料</button>
+          </form>
+          <div id="hero-search-suggest" class="hero-suggest" hidden></div>
+
+          <div class="hero-keywords">
+            <span class="mono-label">热门检索：</span>
+            {
+              HOT_KEYWORDS.map((kw) => (
+                <a href={kw.href} class="tag">
+                  {kw.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <aside class="hero-index__meta" aria-label="资料库索引概览">
+          <div class="meta-panel">
+            <div class="meta-panel__row">
+              <span class="mono-label">INDEX COVERAGE</span>
+              <span class="mono-label">UPDATED {SITE.lastUpdated}</span>
+            </div>
+            <dl class="meta-stats">
+              <div>
+                <dt>知识支柱体系</dt>
+                <dd>6 大模块</dd>
+              </div>
+              <div>
+                <dt>品牌数据库名额</dt>
+                <dd>{brandCount} 家（无限扩展）</dd>
+              </div>
+              <div>
+                <dt>专题与百科文档</dt>
+                <dd>{allArticles.length} 篇</dd>
+              </div>
+              <div>
+                <dt>客户端覆盖</dt>
+                <dd>{CLIENT_CATALOG.length} 款</dd>
+              </div>
+            </dl>
+            <div class="meta-panel__links">
+              <a href="/airport/recommend/">机场推荐入口 →</a>
+              <a href="/brands/">品牌数据库 →</a>
+              <a href="/clients/">客户端百科 →</a>
+              <a href="#latest-articles">最新更新文章 →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Airport Recommendation Center -->
+  <section class="section-block" aria-labelledby="sec-airport">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">01 // AIRPORT RECOMMENDATION CENTER</span>
+          <h2 id="sec-airport" class="section-header__title">机场推荐中心</h2>
+          <p class="section-header__desc">按选购场景、稳定性、预算与客观对比方式快速定位核心指南。</p>
+        </div>
+        <a href="/airport/" class="section-header__more">进入推荐总览 →</a>
+      </div>
+
+      <div class="index-directory">
+        {
+          airportIndexLinks.map((item) => (
+            <a href={item.href} class="index-row">
+              <span class="index-row__code">{item.code}</span>
+              <span class="index-row__title">{item.title}</span>
+              <span class="index-row__meta">{item.meta}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Infinitely Extensible Brand Database -->
+  <section class="section-block" aria-labelledby="sec-brands">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">02 // EXTENSIBLE BRAND DATABASE</span>
+          <h2 id="sec-brands" class="section-header__title">机场品牌资料数据库</h2>
+          <p class="section-header__desc">
+            统一数据结构驱动，支持按核实状态、线路、协议筛选与排序；首批预留 6 家名额，未来可无限扩展。
+          </p>
+        </div>
+        <a href="/brands/" class="section-header__more">查看全部档案 →</a>
+      </div>
+
+      <BrandDatabaseExplorer compact={true} />
+    </div>
+  </section>
+
+  <!-- Section 4: Routes & IP Directory -->
+  <section class="section-block" aria-labelledby="sec-routes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">03 // ROUTES & IP TECHNICAL DIRECTORY</span>
+          <h2 id="sec-routes" class="section-header__title">线路与 IP 技术目录</h2>
+          <p class="section-header__desc">拆解直连、BGP 中转、IPLC/IEPL 专线以及原生 IP、家宽 IP、住宅 IP 的技术差异。</p>
+        </div>
+        <a href="/routes/relay/" class="section-header__more">阅读线路百科 →</a>
+      </div>
+
+      <div class="split-tech-layout">
+        <div class="tech-diagram-box">
+          <img
+            src="/images/route-architecture.svg"
+            alt="直连、BGP中转与IPLC/IEPL专线网络链路对比示意图"
+            loading="lazy"
+            width="880"
+            height="320"
+          />
+          <p class="tech-diagram-box__caption">
+            图 01：公网直连、国内 BGP 中转与 IPLC/IEPL 内网专线的核心链路差异。
+          </p>
+        </div>
+
+        <div class="tech-lists">
+          <div class="tech-list-group">
+            <h3 class="tech-list-group__title">跨境线路类型</h3>
+            <ul class="compact-index-list">
+              {
+                routeItems.map((item) => (
+                  <li>
+                    <a href={item.href}>
+                      <span class="mono-label">{item.code}</span>
+                      <strong>{item.name}</strong>
+                      <span class="compact-index-list__desc">{item.shortDesc}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="tech-list-group">
+            <h3 class="tech-list-group__title">出口 IP 属性分类</h3>
+            <ul class="compact-index-list">
+              {
+                ipItems.map((item) => (
+                  <li>
+                    <a href={item.href}>
+                      <span class="mono-label">{item.code}</span>
+                      <strong>{item.name}</strong>
+                      <span class="compact-index-list__desc">{item.shortDesc}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Client Encyclopedia with Interactive Platform Filter -->
+  <section class="section-block" aria-labelledby="sec-clients">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">04 // CLIENT ENCYCLOPEDIA</span>
+          <h2 id="sec-clients" class="section-header__title">代理客户端资料库</h2>
+          <p class="section-header__desc">明确区分 GUI 客户端与代理内核，标注真实维护状态与订阅格式兼容性。</p>
+        </div>
+        <a href="/clients/" class="section-header__more">全部 10 款客户端 →</a>
+      </div>
+
+      <div class="platform-filter-tabs" role="tablist" aria-label="按操作系统筛选客户端">
+        <button type="button" class="tab-btn is-active" data-client-os="all">全部平台</button>
+        <button type="button" class="tab-btn" data-client-os="Windows">Windows</button>
+        <button type="button" class="tab-btn" data-client-os="macOS">macOS</button>
+        <button type="button" class="tab-btn" data-client-os="Android">Android</button>
+        <button type="button" class="tab-btn" data-client-os="iOS">iOS</button>
+        <button type="button" class="tab-btn" data-client-os="Linux">Linux</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="home-clients-table">
+          <thead>
+            <tr>
+              <th>客户端 / 内核</th>
+              <th>类型</th>
+              <th>维护状态</th>
+              <th>支持系统</th>
+              <th>订阅格式</th>
+              <th>百科入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              CLIENT_CATALOG.map((c) => (
+                <tr data-client-row data-os={c.platforms.join(',')}>
+                  <td>
+                    <strong>{c.name}</strong>
+                    {c.aliases.length > 0 && (
+                      <div class="cell-sub">{c.aliases.join(' / ')}</div>
+                    )}
+                  </td>
+                  <td><span class="tag">{c.role}</span></td>
+                  <td>
+                    <span class={`tag ${c.maintenanceStatus === '活跃维护' ? 'tag--accent' : ''}`}>
+                      {c.maintenanceStatus}
+                    </span>
+                  </td>
+                  <td class="cell-sub">{c.platforms.join(' · ')}</td>
+                  <td class="cell-sub">{c.subscriptionFormat}</td>
+                  <td><a href={c.href}>详情 →</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Protocol Knowledge Base -->
+  <section class="section-block" aria-labelledby="sec-protocols">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">05 // PROTOCOL SPECIFICATION INDEX</span>
+          <h2 id="sec-protocols" class="section-header__title">代理协议知识库</h2>
+          <p class="section-header__desc">对比 SS、SSR、V2Ray (VMess/VLESS)、Trojan 与 sing-box 协议生态的传输与加密特性。</p>
+        </div>
+        <a href="/protocol/compare/" class="section-header__more">协议综合对比表 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>协议</th>
+              <th>标准全称</th>
+              <th>演进状态</th>
+              <th>传输层</th>
+              <th>核心特点</th>
+              <th>专题</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PROTOCOL_CATALOG.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td class="cell-sub">{p.fullName}</td>
+                  <td><span class="tag">{p.status}</span></td>
+                  <td class="cell-sub">{p.transport}</td>
+                  <td class="cell-sub">{p.strengths}</td>
+                  <td><a href={p.href}>阅读 →</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Devices & Operating Systems -->
+  <section class="section-block" aria-labelledby="sec-platforms">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">06 // OPERATING SYSTEMS & DEVICES</span>
+          <h2 id="sec-platforms" class="section-header__title">设备与操作系统专题</h2>
+          <p class="section-header__desc">针对五大主流桌面与移动系统，整理客户端选型、代理模式与权限配置规范。</p>
+        </div>
+        <a href="/guides/" class="section-header__more">全部系统教程 →</a>
+      </div>
+
+      <div class="os-strip">
+        {
+          PLATFORM_CATALOG.map((p) => (
+            <a href={p.href} class="os-cell">
+              <span class="mono-label">{p.name}</span>
+              <h3>{p.zhName}</h3>
+              <p>{p.summary}</p>
+              <div class="os-cell__clients">{p.recommendedClients.join(' · ')}</div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8 & 9: Reviews/Comparison & Knowledge/Troubleshooting Two-Column Index -->
+  <section class="section-block" aria-labelledby="sec-dual-index">
+    <div class="container">
+      <h2 id="sec-dual-index" class="sr-only">评测比较与网络故障诊断</h2>
+      <div class="dual-columns">
+        <div>
+          <div class="section-header">
+            <div class="section-header__left">
+              <span class="mono-label">07 // REVIEWS & METHODOLOGY</span>
+              <h2 class="section-header__title">评测与比较</h2>
+            </div>
+            <a href="/reviews/" class="section-header__more">评测中心 →</a>
+          </div>
+          <ul class="ledger-list">
+            <li><a href="/reviews/"><span>机场深度评测档案</span><span class="mono-label">REVIEWS</span></a></li>
+            <li><a href="/airport/compare/"><span>多品牌套餐与参数对比</span><span class="mono-label">COMPARE</span></a></li>
+            <li><a href="/routes/peak-hours/"><span>晚高峰线路与稳定性分析</span><span class="mono-label">ANALYSIS</span></a></li>
+            <li><a href="/clients/"><span>跨平台客户端选型比较</span><span class="mono-label">CLIENTS</span></a></li>
+            <li><a href="/lab/"><span>评测方法与六类证据来源标准</span><span class="mono-label">METHODOLOGY</span></a></li>
+            <li><a href="/editorial-policy/"><span>历史资料归档与更新规范</span><span class="mono-label">ARCHIVE</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <div class="section-header__left">
+              <span class="mono-label">08 // KNOWLEDGE & DIAGNOSTICS</span>
+              <h2 class="section-header__title">网络知识与故障诊断</h2>
+            </div>
+            <a href="/troubleshooting/" class="section-header__more">排查中心 →</a>
+          </div>
+          <ul class="ledger-list">
+            <li><a href="/guides/"><span>新手入门：机场、协议与客户端基础</span><span class="mono-label">GUIDE</span></a></li>
+            <li><a href="/knowledge/subscription-guide/"><span>机场订阅链接、格式与更新原理</span><span class="mono-label">SUBSCRIPTION</span></a></li>
+            <li><a href="/knowledge/traffic-and-multiplier/"><span>节点倍率、流量计费与设备数规则</span><span class="mono-label">TRAFFIC</span></a></li>
+            <li><a href="/knowledge/latency-and-packet-loss/"><span>延迟、丢包与测速指标客观解读</span><span class="mono-label">METRICS</span></a></li>
+            <li><a href="/knowledge/dns-and-proxy-routing/"><span>DNS 解析、系统代理与 TUN 模式</span><span class="mono-label">DNS / TUN</span></a></li>
+            <li><a href="/troubleshooting/"><span>客户端无法连接、超时与报错排查</span><span class="mono-label">TROUBLESHOOT</span></a></li>
+            <li><a href="/use-cases/ai/"><span>AI 应用（ChatGPT/Claude/Gemini）访问专题</span><span class="mono-label">AI</span></a></li>
+            <li><a href="/use-cases/streaming/"><span>流媒体（Netflix/Disney+）解锁原理</span><span class="mono-label">STREAMING</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: Latest Articles (Dynamic from Content Collection) -->
+  <section class="section-block" id="latest-articles" aria-labelledby="sec-latest">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="mono-label">09 // LATEST PUBLISHED INDEX</span>
+          <h2 id="sec-latest" class="section-header__title">最新更新文章</h2>
+          <p class="section-header__desc">动态读取全站内容集合，按最近核实与更新时间排序。</p>
+        </div>
+        <a href="/sitemap/" class="section-header__more">全部 {allArticles.length} 篇索引 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>分类</th>
+              <th>标题</th>
+              <th>核心关键词</th>
+              <th>更新时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              latestArticles.map((art) => (
+                <tr>
+                  <td><span class="tag">{art.data.sectionLabel}</span></td>
+                  <td>
+                    <a href={art.data.routePath}><strong>{art.data.title}</strong></a>
+                  </td>
+                  <td class="cell-sub">{art.data.primaryKeyword}</td>
+                  <td class="mono-cell">{art.data.updatedAt}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-index {
+    padding-block: var(--space-10);
+    border-bottom: 1px solid var(--border-base);
+    background: var(--bg-surface);
+  }
+
+  .hero-index__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .hero-index__title {
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  }
+
+  .hero-index__subtitle {
+    font-size: var(--text-xl);
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-index__lead {
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-search {
+    display: flex;
+    gap: var(--space-2);
+    max-width: 660px;
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-search input {
+    flex: 1;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    border-radius: var(--radius-xs);
+  }
+
+  .hero-suggest {
+    max-width: 660px;
+    border: 1px solid var(--border-base);
+    background: var(--bg-base);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: var(--space-4);
+  }
+
+  .meta-panel {
+    border: 1px solid var(--border-base);
+    background: var(--bg-base);
+    padding: var(--space-5);
+  }
+
+  .meta-panel__row {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-base);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin: 0 0 var(--space-5);
+  }
+
+  .meta-stats dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .meta-stats dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .meta-panel__links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-base);
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+  }
+
+  .index-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border-base);
+    border-left: 1px solid var(--border-base);
+  }
+
+  .index-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--space-4) var(--space-5);
+    border-right: 1px solid var(--border-base);
+    border-bottom: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    color: var(--text-main);
+  }
+
+  .index-row:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .index-row__code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+
+  .index-row__title {
+    font-weight: 600;
+    font-size: var(--text-base);
+  }
+
+  .index-row__meta {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .split-tech-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .tech-diagram-box {
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    padding: var(--space-4);
+  }
+
+  .tech-diagram-box__caption {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .tech-lists {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .tech-list-group__title {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .compact-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-base);
+  }
+
+  .compact-index-list li a {
+    display: grid;
+    grid-template-columns: 52px 92px 1fr;
+    gap: var(--space-2);
+    align-items: baseline;
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--border-base);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+  }
+
+  .compact-index-list li a:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .compact-index-list__desc {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .platform-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .tab-btn {
+    padding: 0.35rem 0.78rem;
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+
+  .tab-btn.is-active,
+  .tab-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-accent-subtle);
+    color: var(--text-main);
+  }
+
+  .cell-sub {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .mono-cell {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .os-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--border-base);
+    border-left: 1px solid var(--border-base);
+  }
+
+  .os-cell {
+    padding: var(--space-5);
+    border-right: 1px solid var(--border-base);
+    border-bottom: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .os-cell:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .os-cell h3 {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  .os-cell p {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .os-cell__clients {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .dual-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .ledger-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-base);
+  }
+
+  .ledger-list li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.72rem 0.5rem;
+    border-bottom: 1px solid var(--border-base);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+  }
+
+  .ledger-list li a:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-index__grid,
+    .split-tech-layout,
+    .dual-columns {
+      grid-template-columns: 1fr;
+    }
+    .index-directory {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .os-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .index-directory,
+    .os-strip {
+      grid-template-columns: 1fr;
+    }
+    .compact-index-list li a {
+      grid-template-columns: 48px 1fr;
+    }
+    .compact-index-list__desc {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  // Platform filter on homepage clients table
+  const tabs = document.querySelectorAll('[data-client-os]');
+  const clientRows = document.querySelectorAll('[data-client-row]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const os = tab.getAttribute('data-client-os') || 'all';
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      clientRows.forEach((row) => {
+        const list = row.getAttribute('data-os') || '';
+        (row as HTMLElement).style.display = os === 'all' || list.includes(os) ? '' : 'none';
+      });
+    });
+  });
+
+  // Hero instant search suggestions
+  const heroInput = document.getElementById('hero-search-input') as HTMLInputElement | null;
+  const heroSuggest = document.getElementById('hero-search-suggest');
+  let cachedIndex: Array<{ title: string; url: string; desc: string; keywords: string }> | null = null;
+
+  heroInput?.addEventListener('input', async () => {
+    const q = heroInput.value.trim().toLowerCase();
+    if (!heroSuggest) return;
+    if (!q) {
+      heroSuggest.setAttribute('hidden', '');
+      return;
+    }
+    if (!cachedIndex) {
+      try {
+        const res = await fetch('/search-index.json');
+        cachedIndex = res.ok ? await res.json() : [];
+      } catch {
+        cachedIndex = [];
+      }
+    }
+    const hits = (cachedIndex || [])
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q),
+      )
+      .slice(0, 5);
+
+    if (hits.length) {
+      heroSuggest.innerHTML = hits
+        .map(
+          (h) =>
+            `<a class="modal-hit" href="${h.url}"><div class="modal-hit__title">${h.title}</div><div class="modal-hit__excerpt">${h.desc}</div></a>`,
+        )
+        .join('');
+      heroSuggest.removeAttribute('hidden');
+    } else {
+      heroSuggest.setAttribute('hidden', '');
+    }
+  });
+</script>

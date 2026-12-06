@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const items = await getCollection('articles', ({ data }) => !data.draft && data.category === 'knowledge');
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '网络知识中心', href: '/knowledge/' },
+];
+---
+
+<BaseLayout
+  title="网络知识中心｜订阅、流量倍率、延迟丢包与 DNS 原理"
+  description="系统学习机场订阅链接机制、流量计费与节点倍率、延迟与丢包测试方法、DNS 解析与 TUN/系统代理差异。"
+  canonicalPath="/knowledge/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">网络知识中心</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">KNOWLEDGE BASE // CORE NETWORK CONCEPTS</span>
+      <h1>网络知识中心</h1>
+      <p>掌握跨境代理网络底层概念，看懂订阅格式、计费倍率、测速指标与 DNS 路由机制。</p>
+    </header>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>专题</th>
+            <th>主关键词</th>
+            <th>内容概览</th>
+            <th>更新日期</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            items.map((a) => (
+              <tr>
+                <td><a href={a.data.routePath}><strong>{a.data.title}</strong></a></td>
+                <td><span class="tag">{a.data.primaryKeyword}</span></td>
+                <td class="sub">{a.data.description}</td>
+                <td class="mono-cell">{a.data.updatedAt}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .sub { font-size: var(--text-xs); color: var(--text-secondary); }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+</style>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { CLIENT_CATALOG } from '@data/clients';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildCanonical } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '代理客户端百科', href: '/clients/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: '代理客户端资料库｜TIZI BASE 梯子基地',
+    description: '涵盖 Clash、Clash Verge、Mihomo、Clash for Windows、Shadowrocket、Quantumult X、Stash、V2RayN、v2rayNG 与 sing-box 的百科与教程。',
+    canonicalUrl: buildCanonical('/clients/'),
+    items: CLIENT_CATALOG.map((c) => ({ name: c.name, href: c.href })),
+  }),
+];
+---
+
+<BaseLayout
+  title="代理客户端百科｜Clash Verge、小火箭、V2RayN、sing-box 全平台索引"
+  description="系统梳理 10 款主流代理客户端与内核的定位、维护状态、支持系统、兼容协议与订阅格式，清晰区分 GUI 与代理内核。"
+  canonicalPath="/clients/"
+  jsonLd={jsonLd}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">客户端百科</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">SECTION 05 // PROXY CLIENT ENCYCLOPEDIA</span>
+      <h1>代理客户端资料库</h1>
+      <p>
+        明确区分前端 GUI 客户端（如 Clash Verge Rev、V2RayN）与底层代理内核（如 Mihomo、Xray-core、sing-box），
+        如实标注已停更软件（如 Clash for Windows）并给出安全迁移路径。
+      </p>
+    </header>
+
+    <figure class="diagram-figure">
+      <img src="/images/clash-ecosystem.svg" alt="代理客户端 GUI 与核心内核架构关系图" width="880" height="280" />
+      <figcaption>图 02：主流代理客户端 GUI 界面层、核心内核层与底层传输协议的对应关系。</figcaption>
+    </figure>
+
+    <div class="filter-tabs" role="tablist" aria-label="按系统筛选客户端">
+      <button type="button" class="tab-btn is-active" data-os-filter="all">全部 ({CLIENT_CATALOG.length})</button>
+      <button type="button" class="tab-btn" data-os-filter="Windows">Windows</button>
+      <button type="button" class="tab-btn" data-os-filter="macOS">macOS</button>
+      <button type="button" class="tab-btn" data-os-filter="Android">Android</button>
+      <button type="button" class="tab-btn" data-os-filter="iOS">iOS</button>
+      <button type="button" class="tab-btn" data-os-filter="Linux">Linux</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>名称 / 常见别名</th>
+            <th>角色</th>
+            <th>维护状态</th>
+            <th>支持平台</th>
+            <th>协议兼容</th>
+            <th>订阅格式</th>
+            <th>百科</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            CLIENT_CATALOG.map((c) => (
+              <tr data-client-item data-os={c.platforms.join(',')}>
+                <td>
+                  <strong>{c.name}</strong>
+                  <div class="sub">{c.aliases.join(' / ')}</div>
+                </td>
+                <td><span class="tag">{c.role}</span></td>
+                <td>
+                  <span class={`tag ${c.maintenanceStatus === '活跃维护' ? 'tag--accent' : ''}`}>
+                    {c.maintenanceStatus}
+                  </span>
+                </td>
+                <td class="sub">{c.platforms.join(' · ')}</td>
+                <td class="sub">{c.protocols.join(', ')}</td>
+                <td class="sub">{c.subscriptionFormat}</td>
+                <td><a href={c.href} class="btn btn--sm">教程 →</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .diagram-figure { margin: 0 0 var(--space-6); border: 1px solid var(--border-base); background: var(--bg-surface); padding: var(--space-4); }
+  .diagram-figure figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--text-muted); text-align: center; }
+  .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: var(--space-4); }
+  .tab-btn { padding: 0.35rem 0.78rem; border: 1px solid var(--border-base); background: var(--bg-surface); color: var(--text-secondary); font-size: var(--text-xs); font-family: var(--font-mono); cursor: pointer; }
+  .tab-btn.is-active, .tab-btn:hover { border-color: var(--accent); background: var(--bg-accent-subtle); color: var(--text-main); }
+  .sub { font-size: var(--text-xs); color: var(--text-secondary); }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('[data-os-filter]');
+  const rows = document.querySelectorAll('[data-client-item]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const os = btn.getAttribute('data-os-filter') || 'all';
+      btns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      rows.forEach((r) => {
+        const list = r.getAttribute('data-os') || '';
+        (r as HTMLElement).style.display = os === 'all' || list.includes(os) ? '' : 'none';
+      });
+    });
+  });
+</script>

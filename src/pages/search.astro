@@ -1,0 +1,223 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { HOT_KEYWORDS } from '@data/site';
+---
+
+<BaseLayout
+  title="全站搜索｜检索机场资料、线路、协议与客户端"
+  description="在 TIZI BASE 梯子基地全站检索机场推荐指南、品牌档案、线路与 IP 百科、代理协议及客户端教程。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">全站检索</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">PAGEFIND FULL-TEXT SEARCH</span>
+      <h1>全站资料检索</h1>
+      <p>支持中文关键词实时搜索，覆盖全站专题文章、品牌档案、线路与协议百科及客户端教程。</p>
+    </header>
+
+    <form id="page-search-form" class="search-bar" role="search">
+      <label for="page-search-input" class="sr-only">输入搜索关键词</label>
+      <input
+        id="page-search-input"
+        type="search"
+        name="q"
+        placeholder="输入关键词，例如：Clash Verge、IEPL、原生IP、Shadowrocket、晚高峰..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn--primary">搜索</button>
+    </form>
+
+    <div class="hot-row">
+      <span class="mono-label">热门词：</span>
+      {
+        HOT_KEYWORDS.map((kw) => (
+          <button type="button" class="tag hot-chip" data-kw={kw.label}>
+            {kw.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div id="search-status" class="mono-label search-status">输入关键词开始检索。</div>
+    <div id="search-results" class="results-list"></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+  .page-head {
+    margin-bottom: var(--space-6);
+  }
+  .page-head p {
+    color: var(--text-secondary);
+  }
+  .search-bar {
+    display: flex;
+    gap: var(--space-2);
+    max-width: 720px;
+    margin-bottom: var(--space-3);
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 0.72rem 1rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--text-base);
+    font-family: var(--font-sans);
+  }
+  .hot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: var(--space-6);
+  }
+  .hot-chip {
+    cursor: pointer;
+  }
+  .search-status {
+    margin-bottom: var(--space-4);
+  }
+  .results-list {
+    border-top: 1px solid var(--border-base);
+  }
+  :global(.result-item) {
+    display: block;
+    padding: var(--space-5) var(--space-3);
+    border-bottom: 1px solid var(--border-base);
+    color: var(--text-main);
+  }
+  :global(.result-item:hover) {
+    background: var(--bg-surface-hover);
+  }
+  :global(.result-item__url) {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  :global(.result-item__title) {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  :global(.result-item__excerpt) {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  const form = document.getElementById('page-search-form');
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const statusEl = document.getElementById('search-status');
+  const resultsEl = document.getElementById('search-results');
+
+  let pf: any = null;
+  let fallbackIndex: Array<{ title: string; url: string; desc: string; keywords: string }> | null = null;
+
+  async function initPagefind() {
+    if (pf) return pf;
+    try {
+      const modPath = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ modPath);
+      await pf.init();
+    } catch {
+      pf = null;
+    }
+    return pf;
+  }
+
+  async function initFallback() {
+    if (fallbackIndex) return fallbackIndex;
+    try {
+      const res = await fetch('/search-index.json');
+      fallbackIndex = res.ok ? await res.json() : [];
+    } catch {
+      fallbackIndex = [];
+    }
+    return fallbackIndex || [];
+  }
+
+  async function runSearch(query: string) {
+    const q = query.trim();
+    if (!statusEl || !resultsEl) return;
+    if (!q) {
+      statusEl.textContent = '输入关键词开始检索。';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = `正在检索 "${q}"...`;
+
+    const engine = await initPagefind();
+    if (engine) {
+      const res = await engine.search(q);
+      const items = await Promise.all(res.results.slice(0, 30).map((r: any) => r.data()));
+      if (items.length) {
+        statusEl.textContent = `Pagefind 索引共找到 ${res.results.length} 条相关结果`;
+        resultsEl.innerHTML = items
+          .map(
+            (item: any) =>
+              `<a class="result-item" href="${item.url}"><div class="result-item__url">${item.url}</div><div class="result-item__title">${item.meta?.title || item.url}</div><div class="result-item__excerpt">${item.excerpt}</div></a>`,
+          )
+          .join('');
+        return;
+      }
+    }
+
+    // Fallback metadata search
+    const list = await initFallback();
+    const lower = q.toLowerCase();
+    const hits = list.filter(
+      (item) =>
+        item.title.toLowerCase().includes(lower) ||
+        item.desc.toLowerCase().includes(lower) ||
+        item.keywords.toLowerCase().includes(lower),
+    );
+    statusEl.textContent = `索引匹配到 ${hits.length} 条相关结果`;
+    resultsEl.innerHTML = hits.length
+      ? hits
+          .map(
+            (h) =>
+              `<a class="result-item" href="${h.url}"><div class="result-item__url">${h.url}</div><div class="result-item__title">${h.title}</div><div class="result-item__excerpt">${h.desc}</div></a>`,
+          )
+          .join('')
+      : `<div style="padding:1.5rem 0;color:var(--text-secondary)">未找到与“${q.replace(/</g, '&lt;')}”匹配的页面，建议尝试缩短关键词或查看 <a href="/sitemap/">HTML 网站地图</a>。</div>`;
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    const q = input.value.trim();
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', q);
+    window.history.replaceState({}, '', url.toString());
+    runSearch(q);
+  });
+
+  document.querySelectorAll('.hot-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kw = btn.getAttribute('data-kw') || '';
+      if (input) input.value = kw;
+      runSearch(kw);
+    });
+  });
+
+  const initialQ = new URLSearchParams(window.location.search).get('q');
+  if (initialQ && input) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  }
+</script>

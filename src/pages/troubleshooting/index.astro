@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@utils/seo';
+
+const faqs = [
+  {
+    q: 'Clash / Clash Verge 节点全部显示 Timeout 超时怎么办？',
+    a: '依次核查四项：1) 本机系统时间误差是否超过 60 秒（VMess 等协议对时间敏感）；2) 机场订阅是否过期或流量耗尽，尝试关闭代理后刷新订阅；3) 本地是否开启了其他 VPN、杀毒防火墙或冲突代理端口；4) 切换本地网络（如手机热点）以区分运营商入口阻断还是本机配置异常。',
+  },
+  {
+    q: '关闭代理软件后浏览器突然打不开任何国内网页？',
+    a: '通常是因为客户端异常退出导致操作系统“系统代理（HTTP/HTTPS Proxy）”设置残留指向了已关闭的本地端口（如 127.0.0.1:7897）。在 Windows“设置 → 网络和 Internet → 代理”或 macOS“网络 → 高级 → 代理”中关闭手动代理即可恢复。',
+  },
+  {
+    q: '浏览器能访问，但终端、Git、游戏或桌面 AI 客户端无法联网？',
+    a: '系统代理（WinINET/macOS System Proxy）仅对遵循系统代理设置的浏览器和部分应用生效。命令行工具需配置 HTTP_PROXY / HTTPS_PROXY 环境变量，或直接在客户端中启用 TUN（虚拟网卡）模式接管全局流量。',
+  },
+  {
+    q: '订阅链接导入失败或报错“YAML parse error / unsupported proxy type”？',
+    a: '最常见原因有两个：一是将通用 Base64 订阅直接导入了仅支持 Clash YAML 的客户端；二是使用了已停更的旧版客户端（如 Clash for Windows），无法识别 Hysteria2、VLESS Reality 等新协议字段。建议升级至 Clash Verge Rev（Mihomo 内核）。',
+  },
+  {
+    q: '测速延迟很低，但实际打开网页或播放 4K 视频依然卡顿？',
+    a: 'ICMP/TCP 延迟仅反映首包往返时间，不代表晚高峰单线程带宽与零丢包。建议观察客户端“连接”日志中的实时吞吐、测试是否发生 DNS 解析缓慢，并在 20:00–23:30 切换不同地区的低负载节点排查。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '故障排查中心', href: '/troubleshooting/' },
+];
+
+const jsonLd = [buildBreadcrumbJsonLd(breadcrumbs), buildFaqJsonLd(faqs)];
+---
+
+<BaseLayout
+  title="网络故障排查中心｜Clash 无法连接、订阅超时与 DNS 问题诊断"
+  description="结构化代理网络故障排查手册：覆盖节点全部超时、订阅更新失败、系统代理残留、TUN 模式失效、DNS 泄漏与 AI 客户端连不上等常见问题。"
+  canonicalPath="/troubleshooting/"
+  jsonLd={jsonLd}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">故障排查中心</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">DIAGNOSTICS // LAYER-BY-LAYER TROUBLESHOOTING</span>
+      <h1>网络故障诊断与排查中心</h1>
+      <p>按“本机时间 → 订阅有效性与格式 → 本地代理模式/端口 → DNS 解析 → 远程节点与运营商入口”五层顺序定位问题。</p>
+    </header>
+
+    <section class="diag-matrix">
+      <h2>五层快速排错检查表</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>层级</th>
+              <th>故障现象</th>
+              <th>核心排查动作</th>
+              <th>关联文档</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">L1 本机环境</td>
+              <td>全部节点 Timeout、TLS 握手报错</td>
+              <td>开启系统自动同步时间；关闭冲突的第三方加速器/杀软流量扫描</td>
+              <td><a href="/platform/windows/">Windows 教程</a></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">L2 订阅与内核</td>
+              <td>导入失败、未知协议类型</td>
+              <td>确认订阅格式（Mihomo YAML vs Base64）；淘汰旧版 CFW，升级 Mihomo/sing-box</td>
+              <td><a href="/knowledge/subscription-guide/">订阅指南</a></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">L3 代理接管</td>
+              <td>浏览器正常但 CLI/桌面应用走直连</td>
+              <td>开启服务模式 + TUN 虚拟网卡，或为终端导出 <code>HTTP_PROXY</code></td>
+              <td><a href="/knowledge/dns-and-proxy-routing/">TUN 与系统代理</a></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">L4 DNS 解析</td>
+              <td>域名打不开、地区识别漂移、DNS 泄漏</td>
+              <td>检查 Fake-IP 配置与上游 DoH/DoT；在隐私窗口验证真实出口解析</td>
+              <td><a href="/knowledge/dns-and-proxy-routing/">DNS 原理</a></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">L5 远程链路</td>
+              <td>仅晚高峰卡顿或特定运营商连不上</td>
+              <td>切换手机 5G 热点交叉测试；查看机场入口维护公告并切换备用节点</td>
+              <td><a href="/routes/peak-hours/">晚高峰分析</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top: var(--space-10);">
+      <h2>高频故障问答</h2>
+      <div class="faq-list">
+        {
+          faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <div class="faq-item__body">{item.a}</div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+</style>

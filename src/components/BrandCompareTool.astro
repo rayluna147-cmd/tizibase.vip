@@ -1,0 +1,165 @@
+---
+import { getAllBrands } from '@data/brands';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+
+const brands = getAllBrands().sort((a, b) => (a.commercialPriority ?? 9999) - (b.commercialPriority ?? 9999));
+const serialized = JSON.stringify(
+  brands.map((b) => ({
+    brandId: b.brandId,
+    brandName: b.brandName,
+    slug: b.slug,
+    rank: b.commercialPriority ? `第 ${b.commercialPriority} 位` : '未排序',
+    status: VERIFICATION_STATUS_LABELS[b.verificationStatus],
+    brandPosition: b.brandPosition,
+    couponCode: b.couponCode || '暂无',
+    featuredPlanNote: b.featuredPlanNote || '—',
+    monthlyPrice: b.monthlyPrice !== null ? `¥${b.monthlyPrice}/月起` : '待核实',
+    annualPrice: b.annualPrice !== null ? `¥${b.annualPrice}/年` : '以月付为主',
+    traffic: b.traffic,
+    planSummary: b.plans
+      .map((p) => `${p.planName}(¥${p.priceCny ?? '?'}/${p.trafficLabel || (p.trafficGb ? `${p.trafficGb}G` : '待核实')})`)
+      .join('；'),
+    routes: b.routes.join(' / '),
+    protocols: b.protocols.join(' / '),
+    peakStability: b.performance.peakHourStability,
+    reviewUrl: b.reviewUrl,
+    affiliateUrl: b.affiliateUrl,
+    lastUpdated: b.lastUpdated,
+  })),
+);
+---
+
+<div class="compare-tool" id="brand-compare-tool" data-brands={serialized}>
+  <div class="compare-controls">
+    <div class="compare-select">
+      <label for="cmp-a">对比品牌 A</label>
+      <select id="cmp-a">
+        {brands.map((b, idx) => <option value={b.brandId} selected={idx === 0}>#{b.commercialPriority ?? '-'} {b.brandName}</option>)}
+      </select>
+    </div>
+    <div class="compare-select">
+      <label for="cmp-b">对比品牌 B</label>
+      <select id="cmp-b">
+        {brands.map((b, idx) => <option value={b.brandId} selected={idx === 1}>#{b.commercialPriority ?? '-'} {b.brandName}</option>)}
+      </select>
+    </div>
+    <div class="compare-select">
+      <label for="cmp-c">对比品牌 C（可选）</label>
+      <select id="cmp-c">
+        <option value="">不对比第三家</option>
+        {brands.map((b, idx) => <option value={b.brandId} selected={idx === 2}>#{b.commercialPriority ?? '-'} {b.brandName}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="compare-output-table">
+      <thead>
+        <tr id="compare-head-row">
+          <th>对比维度</th>
+          <th>品牌 A</th>
+          <th>品牌 B</th>
+          <th>品牌 C</th>
+        </tr>
+      </thead>
+      <tbody id="compare-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .compare-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-base);
+    border-bottom: none;
+  }
+
+  .compare-select {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .compare-select label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .compare-select select {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 760px) {
+    .compare-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const container = document.getElementById('brand-compare-tool');
+  if (container) {
+    const data = JSON.parse(container.getAttribute('data-brands') || '[]');
+    const selA = document.getElementById('cmp-a') as HTMLSelectElement;
+    const selB = document.getElementById('cmp-b') as HTMLSelectElement;
+    const selC = document.getElementById('cmp-c') as HTMLSelectElement;
+    const headRow = document.getElementById('compare-head-row');
+    const body = document.getElementById('compare-body');
+
+    const fields = [
+      ['rank', '本站综合排位'],
+      ['brandPosition', '品牌定位'],
+      ['featuredPlanNote', '首推套餐建议'],
+      ['couponCode', '专属优惠码'],
+      ['monthlyPrice', '月付起步（原价）'],
+      ['annualPrice', '年付小包（原价）'],
+      ['traffic', '流量覆盖区间'],
+      ['planSummary', '全档位原价明细'],
+      ['routes', '线路类型'],
+      ['protocols', '支持协议'],
+      ['peakStability', '晚高峰实测状态'],
+      ['lastUpdated', '数据更新时间'],
+    ];
+
+    function render() {
+      const selectedIds = [selA.value, selB.value, selC.value].filter(Boolean);
+      const selected = selectedIds
+        .map((id) => data.find((item: any) => item.brandId === id))
+        .filter(Boolean);
+
+      if (headRow) {
+        headRow.innerHTML =
+          '<th>对比维度</th>' +
+          selected
+            .map(
+              (b: any) =>
+                `<th><a href="/brands/${b.slug}/">${b.brandName}</a></th>`,
+            )
+            .join('');
+      }
+
+      if (body) {
+        body.innerHTML = fields
+          .map(
+            ([key, label]) =>
+              `<tr><td><strong>${label}</strong></td>${selected
+                .map((b: any) => `<td>${b[key] || '待核实'}</td>`)
+                .join('')}</tr>`,
+          )
+          .join('');
+      }
+    }
+
+    [selA, selB, selC].forEach((s) => s.addEventListener('change', render));
+    render();
+  }
+</script>

@@ -1,0 +1,69 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import type { BreadcrumbItem } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((entry) => {
+    const slug = entry.data.routePath.replace(/^\/+|\/+$/g, '');
+    return {
+      params: { slug },
+      props: { entry },
+    };
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const sectionRootMap: Record<string, { name: string; href: string }> = {
+  airport: { name: '机场推荐', href: '/airport/' },
+  ladder: { name: '机场推荐', href: '/airport/' },
+  reviews: { name: '机场评测', href: '/reviews/' },
+  routes: { name: '线路与协议', href: '/routes/relay/' },
+  ip: { name: '线路与协议', href: '/ip/native/' },
+  protocol: { name: '线路与协议', href: '/protocol/compare/' },
+  clients: { name: '客户端百科', href: '/clients/' },
+  platform: { name: '网络教程', href: '/guides/' },
+  knowledge: { name: '网络知识库', href: '/knowledge/' },
+  'use-cases': { name: '网络教程', href: '/guides/' },
+};
+
+const firstSegment = d.routePath.replace(/^\/+/, '').split('/')[0] || 'guides';
+const sectionRoot = sectionRootMap[firstSegment] || { name: d.sectionLabel, href: '/guides/' };
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: '首页', href: '/' },
+  sectionRoot,
+  { name: d.title, href: d.routePath },
+];
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  routePath={d.routePath}
+  sectionLabel={d.sectionLabel}
+  category={d.category}
+  primaryKeyword={d.primaryKeyword}
+  supportingKeywords={d.supportingKeywords}
+  directAnswer={d.directAnswer}
+  publishedAt={d.publishedAt}
+  updatedAt={d.updatedAt}
+  evidenceStatus={d.evidenceStatus}
+  articleType={d.articleType}
+  diagram={d.diagram}
+  faqs={d.faqs}
+  sources={d.sources}
+  relatedLinks={d.relatedLinks}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</ArticleLayout>

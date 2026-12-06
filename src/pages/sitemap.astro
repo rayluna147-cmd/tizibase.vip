@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getPublishedBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort((a, b) =>
+  a.data.routePath.localeCompare(b.data.routePath),
+);
+const publishedBrands = getPublishedBrands();
+
+const groups = new Map<string, typeof articles>();
+for (const art of articles) {
+  const key = art.data.sectionLabel;
+  const list = groups.get(key) || [];
+  list.push(art);
+  groups.set(key, list);
+}
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: 'HTML 网站地图', href: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图｜全站页面与资料目录"
+  description="TIZI BASE 梯子基地全站 HTML 网站地图，按栏目完整索引全部公开专题文章、工具页与已核实品牌档案。"
+  canonicalPath="/sitemap/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">HTML 网站地图</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">HTML SITEMAP // COMPLETE SITE DIRECTORY</span>
+      <h1>全站 HTML 网站地图</h1>
+      <p>
+        完整收录本站所有公开可索引页面。机器可读版本请访问 <a href="/sitemap-index.xml">/sitemap-index.xml</a>。
+      </p>
+    </header>
+
+    <div class="sitemap-grid">
+      <section class="sitemap-group">
+        <h2>核心频道与工具页</h2>
+        <ul>
+          <li><a href="/">首页 — 网络服务与机场资料索引</a></li>
+          <li><a href="/airport/">机场推荐中心</a></li>
+          <li><a href="/airport/compare/">机场品牌横向对比工具</a></li>
+          <li><a href="/brands/">机场品牌资料数据库</a></li>
+          <li><a href="/clients/">代理客户端资料库</a></li>
+          <li><a href="/reviews/">机场评测中心</a></li>
+          <li><a href="/guides/">网络教程与系统指南</a></li>
+          <li><a href="/knowledge/">网络知识中心</a></li>
+          <li><a href="/troubleshooting/">网络故障排查中心</a></li>
+          <li><a href="/faq/">常见问题 FAQ</a></li>
+          <li><a href="/lab/">评测方法与实验室</a></li>
+        </ul>
+      </section>
+
+      {
+        Array.from(groups.entries()).map(([label, list]) => (
+          <section class="sitemap-group">
+            <h2>{label}（{list.length}）</h2>
+            <ul>
+              {list.map((art) => (
+                <li>
+                  <a href={art.data.routePath}>{art.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="sitemap-group">
+        <h2>已公开品牌档案（{publishedBrands.length}）</h2>
+        {
+          publishedBrands.length > 0 ? (
+            <ul>
+              {publishedBrands.map((b) => (
+                <li><a href={`/brands/${b.slug}/`}>{b.brandName}</a></li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty-note">当前 6 家初始名额处于待核实草稿状态，暂未纳入公开索引。</p>
+          )
+        }
+      </section>
+
+      <section class="sitemap-group">
+        <h2>站点规范与信息</h2>
+        <ul>
+          <li><a href="/about/">关于本站</a></li>
+          <li><a href="/editorial-policy/">编辑原则</a></li>
+          <li><a href="/disclosure/">商业推广披露</a></li>
+          <li><a href="/contact/">联系方式</a></li>
+          <li><a href="/rss.xml">RSS 订阅源</a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { color: var(--text-secondary); margin: 0; }
+  .sitemap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .sitemap-group { border: 1px solid var(--border-base); background: var(--bg-surface); padding: var(--space-5); }
+  .sitemap-group h2 { font-size: var(--text-lg); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
+  .sitemap-group ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--text-sm); }
+  .empty-note { font-size: var(--text-xs); color: var(--text-muted); margin: 0; }
+  @media (max-width: 760px) { .sitemap-grid { grid-template-columns: 1fr; } }
+</style>

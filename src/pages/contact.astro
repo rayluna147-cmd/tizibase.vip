@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '联系方式', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="联系方式与资料勘误｜TIZI BASE 梯子基地"
+  description="联系 TIZI BASE 梯子基地编辑部提交内容勘误、品牌资料更新或技术建议。"
+  canonicalPath="/contact/"
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">联系方式</span>
+    </nav>
+
+    <div class="prose">
+      <span class="mono-label">CONTACT & CORRECTIONS</span>
+      <h1>联系方式与资料勘误</h1>
+      <p>
+        如果你在阅读 TIZI BASE 的过程中发现客户端版本变更、套餐参数过期、死链或技术描述误差，欢迎通过以下渠道向编辑部反馈：
+      </p>
+      <ul>
+        <li><strong>站点域名</strong>：<code>https://tizibase.vip</code></li>
+        <li><strong>编辑部邮箱</strong>：<code>contact@tizibase.vip</code>（请部署者在域名邮箱控制台完成 MX 记录绑定后启用）</li>
+        <li><strong>品牌资料提交</strong>：请附带官网地址、套餐价格表、线路类型、协议支持及可核实截图，未核实信息将默认标记为待核实。</li>
+      </ul>
+      <div class="notice-box">
+        <div class="notice-box__title">技术支持边界提示</div>
+        <p>
+          本站不提供任何第三方机场的账号售后或充值退款服务。若遇到订阅过期或账单问题，请直接联系对应服务商的官方工单系统。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+</style>

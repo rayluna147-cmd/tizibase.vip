@@ -1,0 +1,10 @@
+# TIZI BASE 301 Redirects (Cloudflare Pages format)
+/platform/liunx/ /platform/linux/ 301
+/platform/liunx /platform/linux/ 301
+/clients/xiaohuojian/ /clients/shadowrocket/ 301
+/clients/mihomo/ /clients/clash-meta/ 301
+/clients/clash-verge-rev/ /clients/clash-verge/ 301
+/protocol/shadowsocks/ /protocol/ss/ 301
+/protocol/shadowsocksr/ /protocol/ssr/ 301
+/airport/list/ /airport/ranking/ 301
+/ladder/ /ladder/recommend/ 301

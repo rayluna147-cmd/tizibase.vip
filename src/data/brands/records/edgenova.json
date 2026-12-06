@@ -1,0 +1,66 @@
+{
+  "brandId": "brand-05",
+  "brandName": "边缘节点",
+  "slug": "edgenova",
+  "aliases": ["边缘", "EdgeNova", "边缘节点机场"],
+  "description": "梯子基地当前综合推荐排位第 5 的机场品牌。基础套餐打折前 25 元/月含 100G 流量，支持优惠码 xk808，定位偏中档起步。",
+  "brandPosition": "综合排位第 5｜25 元 100G 中档起步，适合补充多线路备用",
+  "rankingReason": "排在第 5 位是因为它的起步门槛（打折前 25 元/月 100G）高于前四家的 15–18 元起步档，且目前运营方仅同步了基础套餐规格，高阶套餐与年付信息尚待进一步核实。对于想通过优惠码 xk808 拿一家不同上游作为补充或第二备用的用户，仍值得纳入观察名单。",
+  "commercialPriority": 5,
+  "isSponsored": true,
+  "couponCode": "xk808",
+  "featuredPlanNote": "当前已确认基础套餐为打折前 25 元/月 100G，下单前可使用优惠码 xk808。",
+  "reviewUrl": "/reviews/edgenova/",
+  "plans": [
+    {
+      "planName": "基础套餐",
+      "billingCycle": "monthly",
+      "priceCny": 25,
+      "trafficGb": 100,
+      "trafficLabel": "100G / 月",
+      "trafficCycle": "按月重置",
+      "deviceLimit": "待核实",
+      "speedLimit": "待核实",
+      "rateMultiplierNote": "待核实",
+      "isFeatured": true,
+      "notes": "打折前 25 元/月含 100G 流量，其余高阶档位信息待后续核实补充。"
+    }
+  ],
+  "monthlyPrice": 25,
+  "annualPrice": null,
+  "traffic": "100G / 月（基础档）",
+  "trafficCycle": "按月重置",
+  "routes": ["待核实"],
+  "protocols": ["待核实"],
+  "nodeRegions": ["待核实"],
+  "platforms": ["Windows", "macOS", "Android", "iOS", "Linux"],
+  "ipTypes": ["待核实"],
+  "streamingSupport": ["待核实"],
+  "aiCompatibility": ["待核实"],
+  "performance": {
+    "testStatus": "not_tested",
+    "testDate": null,
+    "testEnvironment": "尚未接入本站独立晚高峰实测样本",
+    "peakHourStability": "待核实",
+    "medianLatencyMs": null,
+    "packetLossRate": "待核实",
+    "limitations": "目前仅录入了基础套餐价格与优惠码，更多套餐档位与实测表现待后续更新。",
+    "summary": "暂未执行本站独立测速，仅呈现真实核对后的基础套餐与排名依据。"
+  },
+  "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "officialWebsite": "",
+  "sourceRecords": [
+    {
+      "sourceName": "运营方提交的品牌套餐、优惠码与推广地址",
+      "sourceUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+      "sourceType": "user_provided",
+      "collectedAt": "2026-12-06",
+      "verifiedAt": "2026-12-06",
+      "dataPeriod": "2026-12",
+      "evidenceStatus": "partially_verified",
+      "notes": "基础套餐 25 元/100G、优惠码 xk808 与推广地址已按提供内容录入；其余套餐与实测数据标记为待核实。"
+    }
+  ],
+  "verificationStatus": "published",
+  "lastUpdated": "2026-12-06"
+}

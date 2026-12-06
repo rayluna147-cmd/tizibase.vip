@@ -1,0 +1,385 @@
+---
+import { getAllBrands, getPublishedBrands } from '@data/brands';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+
+interface Props {
+  showDraftNotice?: boolean;
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const allBrands = getAllBrands().sort((a, b) => {
+  const pa = a.commercialPriority ?? 9999;
+  const pb = b.commercialPriority ?? 9999;
+  if (pa !== pb) return pa - pb;
+  return a.brandId.localeCompare(b.brandId);
+});
+const publishedBrands = getPublishedBrands();
+---
+
+<div class="brand-explorer" data-brand-explorer>
+  <div class="notice-box" role="note">
+    <div class="notice-box__title">
+      当前已收录 {publishedBrands.length} 家公开品牌（支持无限扩展第 {allBrands.length + 1} 家及更多品牌）
+    </div>
+    <p>
+      当前综合推荐排位为：<strong>#1 光年梯 → #2 极连云 → #3 快狸 → #4 速界 → #5 边缘节点 → #6 可信云</strong>。
+      表格中所列均为打折前原价，下单时可复制对应优惠码使用；推广跳转链接均标注 <code>rel="sponsored"</code>，
+      商业排位与待核实技术项分开呈现，后续新增品牌只需向 <code>src/data/brands/records/</code> 追加 JSON 即可自动上线。
+    </p>
+  </div>
+
+  <div class="filter-bar" role="region" aria-label="品牌数据库筛选控制栏">
+    <div class="filter-group">
+      <label for="bf-status">核实状态</label>
+      <select id="bf-status" data-filter="status">
+        <option value="all">全部记录 ({allBrands.length})</option>
+        <option value="published">仅已公开 ({publishedBrands.length})</option>
+        <option value="draft">待核实草稿 ({allBrands.length - publishedBrands.length})</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bf-cycle">套餐形态</label>
+      <select id="bf-cycle" data-filter="cycle">
+        <option value="all">全部套餐形态</option>
+        <option value="annual">含年付小包</option>
+        <option value="one_time">含不限时流量包</option>
+        <option value="monthly">支持月付起步</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bf-price">月付起步价</label>
+      <select id="bf-price" data-filter="priceTier">
+        <option value="all">不限价位</option>
+        <option value="le15">≤ ¥15 / 月</option>
+        <option value="le20">≤ ¥20 / 月</option>
+        <option value="gt20">&gt; ¥20 / 月</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bf-sort">排序方式</label>
+      <select id="bf-sort" data-filter="sort">
+        <option value="rank">按本站综合排位 (#1 → #N)</option>
+        <option value="price-asc">月付起步价从低到高</option>
+        <option value="updated">按最近更新时间</option>
+      </select>
+    </div>
+
+    <div class="filter-group filter-group--search">
+      <label for="bf-query">快速检索</label>
+      <input
+        id="bf-query"
+        type="search"
+        placeholder="品牌名 / 优惠码 / 套餐..."
+        data-filter="query"
+      />
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="brand-db-table">
+      <thead>
+        <tr>
+          <th>排位 / 品牌</th>
+          {!compact && <th>定位与首推建议</th>}
+          <th>月付起步（原价）</th>
+          <th>年付 / 特色包</th>
+          <th>优惠码</th>
+          <th>深度测评</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          allBrands.map((b) => {
+            const hasAnnual = b.plans.some((p) => p.billingCycle === 'annual');
+            const hasOneTime = b.plans.some((p) => p.billingCycle === 'one_time');
+            const hasMonthly = b.plans.some((p) => p.billingCycle === 'monthly');
+            const cycleFlags = [
+              hasAnnual ? 'annual' : '',
+              hasOneTime ? 'one_time' : '',
+              hasMonthly ? 'monthly' : '',
+            ]
+              .filter(Boolean)
+              .join(',');
+            return (
+              <tr
+                data-brand-row
+                data-rank={b.commercialPriority ?? 9999}
+                data-status={b.verificationStatus}
+                data-cycles={cycleFlags}
+                data-price={b.monthlyPrice ?? 999999}
+                data-updated={b.lastUpdated}
+                data-search={`${b.brandId} ${b.brandName} ${b.aliases.join(' ')} ${b.couponCode} ${b.description} ${b.featuredPlanNote}`.toLowerCase()}
+              >
+                <td>
+                  <div class="brand-cell-name">
+                    <span class="mono-label">
+                      {b.commercialPriority ? `RANK #${b.commercialPriority}` : b.brandId}
+                    </span>
+                    <a href={`/brands/${b.slug}/`}><strong>{b.brandName}</strong></a>
+                    <span class="cell-status-sub">{VERIFICATION_STATUS_LABELS[b.verificationStatus]}</span>
+                  </div>
+                </td>
+                {!compact && <td class="brand-cell-desc">{b.featuredPlanNote || b.brandPosition}</td>}
+                <td class="mono-cell">
+                  {b.monthlyPrice !== null ? `¥${b.monthlyPrice}/月起` : '待核实'}
+                  <div class="cell-sub">{b.traffic}</div>
+                </td>
+                <td class="mono-cell">
+                  {b.annualPrice !== null ? `¥${b.annualPrice}/年` : '以月付为主'}
+                  {hasOneTime && <div class="cell-sub">含不限时流量包</div>}
+                </td>
+                <td>
+                  {b.couponCode ? (
+                    <button
+                      type="button"
+                      class="coupon-btn"
+                      data-copy-coupon={b.couponCode}
+                      title="点击复制优惠码"
+                    >
+                      <code>{b.couponCode}</code>
+                      <span>复制</span>
+                    </button>
+                  ) : (
+                    <span class="cell-sub">暂无</span>
+                  )}
+                </td>
+                <td>
+                  {b.reviewUrl ? (
+                    <a href={b.reviewUrl} class="btn btn--sm">
+                      深度测评
+                    </a>
+                  ) : (
+                    <a href={`/brands/${b.slug}/`} class="btn btn--sm">
+                      品牌档案
+                    </a>
+                  )}
+                </td>
+                <td>
+                  <div class="action-stack">
+                    <a href={`/brands/${b.slug}/`} class="btn btn--sm">
+                      档案
+                    </a>
+                    {b.affiliateUrl && (
+                      <a
+                        href={b.affiliateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        class="btn btn--sm btn--primary"
+                      >
+                        直达 →
+                      </a>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="brand-explorer__footer">
+    <span id="brand-count-info" class="mono-label">
+      显示 {allBrands.length} / {allBrands.length} 条数据库记录（无限扩展架构）
+    </span>
+    <div class="brand-explorer__actions">
+      <a href="/airport/compare/" class="btn btn--sm">多品牌套餐横评</a>
+      <a href="/reviews/" class="btn btn--sm">全部品牌深度测评</a>
+      <a href="/brands/" class="btn btn--sm">完整品牌数据库</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 1.3fr;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border-base);
+    border-bottom: none;
+    background: var(--bg-surface-alt);
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .filter-group label {
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .filter-group select,
+  .filter-group input {
+    padding: 0.42rem 0.6rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--text-xs);
+    font-family: var(--font-sans);
+    border-radius: var(--radius-xs);
+  }
+
+  .brand-cell-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .cell-status-sub,
+  .cell-sub {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+  }
+
+  .brand-cell-desc {
+    max-width: 260px;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .mono-cell {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .coupon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.5rem;
+    border: 1px solid var(--border-accent);
+    background: var(--bg-accent-subtle);
+    color: var(--text-main);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+
+  .coupon-btn code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .brand-explorer__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .brand-explorer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 960px) {
+    .filter-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .filter-group--search {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-brand-explorer]').forEach((root) => {
+    const statusSel = root.querySelector('[data-filter="status"]') as HTMLSelectElement | null;
+    const cycleSel = root.querySelector('[data-filter="cycle"]') as HTMLSelectElement | null;
+    const priceSel = root.querySelector('[data-filter="priceTier"]') as HTMLSelectElement | null;
+    const sortSel = root.querySelector('[data-filter="sort"]') as HTMLSelectElement | null;
+    const queryInput = root.querySelector('[data-filter="query"]') as HTMLInputElement | null;
+    const tbody = root.querySelector('tbody');
+    const countInfo = root.querySelector('#brand-count-info');
+
+    root.querySelectorAll('[data-copy-coupon]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy-coupon') || '';
+        const span = btn.querySelector('span');
+        try {
+          await navigator.clipboard.writeText(code);
+          if (span) {
+            span.textContent = '已复制';
+            setTimeout(() => {
+              span.textContent = '复制';
+            }, 1500);
+          }
+        } catch {
+          if (span) span.textContent = code;
+        }
+      });
+    });
+
+    if (!tbody) return;
+    const rows = Array.from(tbody.querySelectorAll('[data-brand-row]')) as HTMLTableRowElement[];
+
+    function applyFilter() {
+      const st = statusSel?.value || 'all';
+      const cy = cycleSel?.value || 'all';
+      const pr = priceSel?.value || 'all';
+      const so = sortSel?.value || 'rank';
+      const q = (queryInput?.value || '').trim().toLowerCase();
+
+      const visible: HTMLTableRowElement[] = [];
+
+      rows.forEach((row) => {
+        const matchStatus = st === 'all' || row.dataset.status === st;
+        const matchCycle = cy === 'all' || (row.dataset.cycles || '').includes(cy);
+        const priceNum = Number(row.dataset.price || 999999);
+        const matchPrice =
+          pr === 'all' ||
+          (pr === 'le15' && priceNum <= 15) ||
+          (pr === 'le20' && priceNum <= 20) ||
+          (pr === 'gt20' && priceNum > 20 && priceNum < 999999);
+        const matchQuery = !q || (row.dataset.search || '').includes(q);
+
+        const ok = matchStatus && matchCycle && matchPrice && matchQuery;
+        row.style.display = ok ? '' : 'none';
+        if (ok) visible.push(row);
+      });
+
+      const sorted = [...rows].sort((a, b) => {
+        if (so === 'price-asc') {
+          return Number(a.dataset.price || 999999) - Number(b.dataset.price || 999999);
+        }
+        if (so === 'updated') {
+          return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+        }
+        return Number(a.dataset.rank || 9999) - Number(b.dataset.rank || 9999);
+      });
+
+      sorted.forEach((r) => tbody!.appendChild(r));
+
+      if (countInfo) {
+        countInfo.textContent = `显示 ${visible.length} / ${rows.length} 条数据库记录（无限扩展架构）`;
+      }
+    }
+
+    [statusSel, cycleSel, priceSel, sortSel].forEach((el) => el?.addEventListener('change', applyFilter));
+    queryInput?.addEventListener('input', applyFilter);
+  });
+</script>

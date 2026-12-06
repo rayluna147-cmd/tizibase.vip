@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到"
+  description="你访问的页面不存在或已迁移至新地址。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="container not-found fade-in">
+    <div class="mono-label">ERROR 404 // RESOURCE NOT FOUND</div>
+    <h1>页面未找到</h1>
+    <p>你访问的 URL 不存在、已规范化迁移或尚未公开。你可以通过全站检索或下方核心入口继续浏览。</p>
+    <div class="not-found__actions">
+      <a href="/" class="btn btn--primary">返回首页</a>
+      <a href="/search/" class="btn">全站检索</a>
+      <a href="/sitemap/" class="btn">查看网站地图</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-16);
+    max-width: 640px;
+  }
+  .not-found p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+  }
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

@@ -1,0 +1,182 @@
+keyword,keyword_group,search_intent,target_url,supporting_keywords,priority,competition,serp_observation,source,verified_search_volume,research_date,content_status
+机场推荐,核心机场,commercial,https://tizibase.vip/airport/recommend/,梯子推荐;机场哪个好;2026机场推荐,P0,high,Google/Bing 首页以推广榜单与 GitHub 页面为主，普遍缺乏证据溯源与商业披露分离,serp_research+user_seed,unknown,2026-12-06,published
+梯子推荐,核心机场,commercial,https://tizibase.vip/ladder/recommend/,稳定梯子推荐;梯子哪个好用;便宜梯子推荐,P0,high,搜索意图更偏新手与场景导向，需解释梯子/机场/客户端基本关系,serp_research+user_seed,unknown,2026-12-06,published
+机场排名,核心机场,commercial,https://tizibase.vip/airport/ranking/,机场排行榜;机场榜单;机场梯队,P0,high,竞品多为静态主观排序，缺少公开评分标准与更新时间,serp_research+user_seed,unknown,2026-12-06,published
+机场排行榜,核心机场,commercial,https://tizibase.vip/airport/ranking/,机场排名;机场推荐排行,P0,high,与机场排名意图高度重合，统一归口至排行榜专题避免蚕食,serp_research+user_seed,unknown,2026-12-06,published
+机场评测,核心机场,commercial_investigation,https://tizibase.vip/reviews/,机场测速;机场实测;机场深度评测,P0,high,现有页面多贴单一测速图而无测试环境与时间说明，证据透明是突破口,serp_research+user_seed,unknown,2026-12-06,published
+机场对比,核心机场,commercial_investigation,https://tizibase.vip/airport/compare/,机场横评;机场套餐对比;机场线路对比,P0,medium,缺少可交互筛选与多品牌并排参数表,serp_research+user_seed,unknown,2026-12-06,published
+性价比机场,核心机场,commercial,https://tizibase.vip/airport/value/,高性价比机场;平价稳定机场,P0,high,用户关注单 GB 成本、流量倍率与晚高峰真实可用度,serp_research+user_seed,unknown,2026-12-06,published
+便宜机场,核心机场,commercial,https://tizibase.vip/airport/cheap/,便宜梯子推荐;一元机场风险;低价机场,P0,high,低价词竞争激烈，需客观提示直连超售、倍率陷阱与月付原则,serp_research+user_seed,unknown,2026-12-06,published
+稳定机场,核心机场,commercial,https://tizibase.vip/airport/stable/,晚高峰稳定机场;稳定梯子推荐;不跑路机场,P0,high,核心诉求是 20:00-23:30 丢包率、多入口容灾与运营周期,serp_research+user_seed,unknown,2026-12-06,published
+机场测速,核心机场,informational,https://tizibase.vip/lab/,机场评测方法;延迟测试;吞吐测试,P1,medium,多数内容只展示结果不讲测试工具与样本局限,serp_research+user_seed,unknown,2026-12-06,published
+机场价格,核心机场,commercial_investigation,https://tizibase.vip/airport/value/,机场套餐价格;机场月付价格;机场多少钱,P1,medium,用户想了解不同线路等级对应的合理月费区间,user_seed,unknown,2026-12-06,published
+机场月付推荐,核心机场,commercial,https://tizibase.vip/airport/selection-guide/,月付机场;季付机场;避免年付风险,P1,medium,SERP 高度共识强调优先月付以降低失联风险,serp_research+user_seed,unknown,2026-12-06,published
+机场年付推荐,核心机场,commercial_investigation,https://tizibase.vip/airport/selection-guide/,年付机场风险;不限时流量包,P2,medium,需重点解释年付折扣与资金风险的权衡,user_seed,unknown,2026-12-06,published
+机场哪个好,核心机场,commercial,https://tizibase.vip/airport/recommend/,机场推荐;机场怎么选,P0,high,泛选购意图，归口机场推荐支柱页并引导至筛选器,user_seed,unknown,2026-12-06,published
+机场怎么选,核心机场,informational,https://tizibase.vip/airport/selection-guide/,机场选购指南;新手选机场,P0,medium,决策框架类内容适合结构化清单与对比表,user_seed,unknown,2026-12-06,published
+机场推荐指南,核心机场,commercial,https://tizibase.vip/airport/recommend/,机场选购指南;机场推荐,P1,high,归口机场推荐支柱页,user_seed,unknown,2026-12-06,published
+梯子哪个好用,核心机场,commercial,https://tizibase.vip/ladder/recommend/,梯子推荐;稳定梯子推荐,P0,high,归口梯子推荐支柱页,user_seed,unknown,2026-12-06,published
+稳定梯子推荐,核心机场,commercial,https://tizibase.vip/airport/stable/,稳定机场;梯子推荐,P1,high,归口稳定机场专题,user_seed,unknown,2026-12-06,published
+便宜梯子推荐,核心机场,commercial,https://tizibase.vip/airport/cheap/,便宜机场;低价梯子,P1,high,归口便宜机场专题,user_seed,unknown,2026-12-06,published
+机场品牌数据库,核心机场,navigational,https://tizibase.vip/brands/,全部机场品牌;机场品牌档案,P1,low,差异化数据库页面，填补结构化参数索引缺口,expanded,unknown,2026-12-06,published
+机场跑路怎么预防,核心机场,informational,https://tizibase.vip/airport/selection-guide/,备用机场;月付原则,P2,low,结合 SERP 风险预警需求，增强选购指南实用性,expanded,unknown,2026-12-06,published
+不限时按量机场,核心机场,commercial_investigation,https://tizibase.vip/airport/value/,按量付费机场;备用梯子,P2,medium,适合低频备用用户，纳入性价比与套餐分析,expanded,unknown,2026-12-06,published
+中转机场,线路技术,informational,https://tizibase.vip/routes/relay/,中转线路;国内中转机场,P0,medium,常见概念被商家泛化，需用拓扑图清晰解释入口转发原理,serp_research+user_seed,unknown,2026-12-06,published
+BGP机场,线路技术,informational,https://tizibase.vip/routes/bgp/,BGP线路;多线BGP入口,P0,medium,用户常混淆 BGP 入口与专线，需讲清三网动态选路原理,serp_research+user_seed,unknown,2026-12-06,published
+直连机场,线路技术,informational,https://tizibase.vip/routes/direct/,直连线路;公网直连机场,P0,medium,需区分普通直连与 CN2 GIA/AS9929 优化直连,user_seed,unknown,2026-12-06,published
+IPLC机场,线路技术,informational,https://tizibase.vip/routes/iplc/,IPLC专线;IPLC线路,P0,high,SERP 中常与 IEPL 混用，需拆解物理电路与实际体验异同,serp_research+user_seed,unknown,2026-12-06,published
+IEPL机场,线路技术,informational,https://tizibase.vip/routes/iepl/,IEPL专线;IEPL和IPLC区别,P0,high,目前高端机场主力标签，需提示入口质量与超售判断方法,serp_research+user_seed,unknown,2026-12-06,published
+专线机场,线路技术,commercial_investigation,https://tizibase.vip/routes/iepl/,IPLC机场;IEPL机场;内网专线,P0,high,与 IEPL/IPLC 高度关联，互相内链,user_seed,unknown,2026-12-06,published
+三网优化机场,线路技术,informational,https://tizibase.vip/routes/three-network/,CN2 GIA;AS9929;CMIN2,P1,medium,针对电信联通移动三大运营商分别梳理优化链路,user_seed,unknown,2026-12-06,published
+中转线路,线路技术,informational,https://tizibase.vip/routes/relay/,中转机场;隧道转发,P1,medium,归口中转机场技术专题,user_seed,unknown,2026-12-06,published
+直连线路,线路技术,informational,https://tizibase.vip/routes/direct/,直连机场;公网直连,P1,medium,归口直连机场技术专题,user_seed,unknown,2026-12-06,published
+BGP线路,线路技术,informational,https://tizibase.vip/routes/bgp/,BGP机场;多线机房,P1,medium,归口 BGP 机场技术专题,user_seed,unknown,2026-12-06,published
+晚高峰稳定机场,线路技术,commercial_investigation,https://tizibase.vip/routes/peak-hours/,晚高峰速度;晚高峰不卡机场,P0,medium,高痛点长尾词，专门建立晚高峰分析页深度解答,user_seed,unknown,2026-12-06,published
+机场线路区别,线路技术,informational,https://tizibase.vip/routes/relay/,直连中转专线区别;IPLC和BGP区别,P1,medium,适合汇总对比表格与拓扑示意图,serp_research+user_seed,unknown,2026-12-06,published
+机场节点线路,线路技术,informational,https://tizibase.vip/routes/relay/,机场线路选择;节点路由,P1,low,归口线路百科总览与中转专题,user_seed,unknown,2026-12-06,published
+机场线路选择,线路技术,informational,https://tizibase.vip/routes/peak-hours/,线路选购;运营商线路匹配,P1,medium,按运营商与场景给出线路选择矩阵,user_seed,unknown,2026-12-06,published
+IPLC和IEPL的区别,线路技术,informational,https://tizibase.vip/routes/iepl/,IPLC专线;IEPL专线,P1,medium,SERP 常见问答需求，适合答案优先结构,serp_research+expanded,unknown,2026-12-06,published
+CN2 GIA线路是什么意思,线路技术,informational,https://tizibase.vip/routes/three-network/,三网优化;电信CN2,P2,medium,补充三大运营商骨干网基础知识,expanded,unknown,2026-12-06,published
+联通AS9929线路,线路技术,informational,https://tizibase.vip/routes/three-network/,三网优化;联通优化线路,P2,low,补充联通高端民用精品网说明,expanded,unknown,2026-12-06,published
+移动CMIN2线路,线路技术,informational,https://tizibase.vip/routes/three-network/,三网优化;移动高端线路,P2,low,补充移动 CMIN2/CMI 对比,expanded,unknown,2026-12-06,published
+原生IP机场,IP类型,commercial_investigation,https://tizibase.vip/ip/native/,原生IP节点;原生IP解锁,P0,high,流媒体与本地服务核心搜索词，需区分广播 IP 与原生 IP,user_seed,unknown,2026-12-06,published
+家宽IP机场,IP类型,commercial_investigation,https://tizibase.vip/ip/home/,家宽节点;ISP家宽IP,P0,medium,需说明家宽带宽瓶颈与动态/静态差异,user_seed,unknown,2026-12-06,published
+住宅IP机场,IP类型,commercial_investigation,https://tizibase.vip/ip/residential/,住宅IP节点;双ISP住宅IP,P0,high,AI 与跨境电商风控相关热词，需讲清 ASN 识别机制,user_seed,unknown,2026-12-06,published
+静态IP机场,IP类型,commercial_investigation,https://tizibase.vip/ip/static/,独享静态IP;固定出口IP,P1,medium,区分共享静态节点与独享静态落地,user_seed,unknown,2026-12-06,published
+原生IP和住宅IP区别,IP类型,informational,https://tizibase.vip/ip/native/,广播IP;机房IP;住宅IP,P0,medium,高频概念混淆点，适合用二维矩阵解释归属地与属性维度,user_seed,unknown,2026-12-06,published
+家宽IP和机房IP区别,IP类型,informational,https://tizibase.vip/ip/home/,IDC机房IP;ISP家宽IP,P1,medium,解释 ASN 类型、风控评分与成本差异,user_seed,unknown,2026-12-06,published
+机场IP质量,IP类型,informational,https://tizibase.vip/ip/residential/,IP纯净度;欺诈分;IP风控检测,P1,medium,介绍客观检测维度（ASN、黑名单、验证码频率）,user_seed,unknown,2026-12-06,published
+原生IP节点,IP类型,informational,https://tizibase.vip/ip/native/,原生IP机场;地区解锁,P1,medium,归口原生 IP 专题,user_seed,unknown,2026-12-06,published
+住宅IP节点,IP类型,informational,https://tizibase.vip/ip/residential/,住宅IP机场;家宽IP,P1,medium,归口住宅 IP 专题,user_seed,unknown,2026-12-06,published
+广播IP是什么意思,IP类型,informational,https://tizibase.vip/ip/native/,原生IP;BGP广播IP,P2,low,帮助读者理解为什么部分节点地区识别漂移,expanded,unknown,2026-12-06,published
+双ISP住宅IP是什么,IP类型,informational,https://tizibase.vip/ip/residential/,住宅IP;ASN数据库,P2,low,解释 IPInfo/MaxMind 中双 ISP 字段含义,expanded,unknown,2026-12-06,published
+SS机场,代理协议,informational,https://tizibase.vip/protocol/ss/,Shadowsocks机场;SS协议,P0,medium,老牌高频词，需补充 AEAD 与 Shadowsocks-2022 演进,user_seed,unknown,2026-12-06,published
+SSR机场,代理协议,informational,https://tizibase.vip/protocol/ssr/,SSR协议;ShadowsocksR现状,P1,medium,明确标注上游已长期停止维护，避免误导新手,user_seed,unknown,2026-12-06,published
+V2Ray机场,代理协议,informational,https://tizibase.vip/protocol/v2ray/,V2Ray协议;VMess;VLESS,P0,high,需厘清 V2Ray/Xray 内核与 VMess/VLESS 协议的关系,user_seed,unknown,2026-12-06,published
+Trojan机场,代理协议,informational,https://tizibase.vip/protocol/trojan/,Trojan协议;Trojan-Go,P0,medium,解析基于 TLS 1.3 的流量伪装机制与适用场景,user_seed,unknown,2026-12-06,published
+sing-box机场,代理协议,informational,https://tizibase.vip/protocol/sing-box/,sing-box协议;Hysteria2;TUIC,P0,medium,新兴搜索增长词，涵盖现代多协议核心与 SRS 规则集,user_seed,unknown,2026-12-06,published
+SS协议,代理协议,informational,https://tizibase.vip/protocol/ss/,Shadowsocks原理;AEAD加密,P1,medium,归口 SS 协议百科,user_seed,unknown,2026-12-06,published
+SSR协议,代理协议,informational,https://tizibase.vip/protocol/ssr/,SSR机场;SSR停止维护,P2,low,归口 SSR 协议百科,user_seed,unknown,2026-12-06,published
+V2Ray协议,代理协议,informational,https://tizibase.vip/protocol/v2ray/,VMess和VLESS区别;Reality协议,P1,medium,归口 V2Ray 协议百科,user_seed,unknown,2026-12-06,published
+Trojan协议,代理协议,informational,https://tizibase.vip/protocol/trojan/,Trojan原理;TLS伪装,P1,medium,归口 Trojan 协议百科,user_seed,unknown,2026-12-06,published
+机场协议区别,代理协议,informational,https://tizibase.vip/protocol/compare/,代理协议比较;SS V2Ray Trojan对比,P0,medium,核心横向比较词，适合建立结构化协议矩阵页,user_seed,unknown,2026-12-06,published
+代理协议比较,代理协议,informational,https://tizibase.vip/protocol/compare/,机场协议区别;哪个协议快,P0,medium,归口协议综合比较页,user_seed,unknown,2026-12-06,published
+Shadowsocks机场,代理协议,informational,https://tizibase.vip/protocol/ss/,SS机场;SS-2022,P1,medium,归口 SS 协议专题并配置 301 重定向,user_seed,unknown,2026-12-06,published
+Hysteria2协议是什么,代理协议,informational,https://tizibase.vip/protocol/sing-box/,QUIC代理;弱网加速协议,P2,medium,补充 UDP/QUIC 新协议在弱网环境中的优缺点,expanded,unknown,2026-12-06,published
+VLESS Reality原理,代理协议,informational,https://tizibase.vip/protocol/v2ray/,Xray Reality;免域名TLS,P2,medium,满足进阶技术读者的协议原理检索需求,expanded,unknown,2026-12-06,published
+Clash机场,Clash生态,commercial_investigation,https://tizibase.vip/clients/clash/,Clash订阅;Clash客户端;Clash机场推荐,P0,high,需明确说明原版 Clash 已归档及 Mihomo 生态现状,serp_research+user_seed,unknown,2026-12-06,published
+Clash订阅,Clash生态,informational,https://tizibase.vip/clients/clash/,Clash订阅链接;YAML订阅格式,P0,high,讲解订阅结构、转换机制与兼容性排错,user_seed,unknown,2026-12-06,published
+Clash客户端,Clash生态,informational,https://tizibase.vip/clients/clash/,Clash Verge;Clash Meta;Clash for Windows,P0,high,总览 Clash 系桌面与移动端替代方案,serp_research+user_seed,unknown,2026-12-06,published
+Clash Verge机场,Clash生态,informational,https://tizibase.vip/clients/clash-verge/,Clash Verge Rev;Clash Verge教程,P0,high,SERP 热度最高的新一代桌面端，重点覆盖 Rev 分支,serp_research+user_seed,unknown,2026-12-06,published
+Clash Meta机场,Clash生态,informational,https://tizibase.vip/clients/clash-meta/,Mihomo机场;Mihomo内核,P0,medium,明确区分 Clash.Meta/Mihomo 是内核而非单一 GUI,user_seed,unknown,2026-12-06,published
+Clash for Windows机场,Clash生态,informational,https://tizibase.vip/clients/clash-for-windows/,CFW停更;Clash for Windows替代,P0,high,大量存量搜索，必须如实说明停更历史与安全迁移指南,user_seed,unknown,2026-12-06,published
+Clash Verge Rev,Clash生态,informational,https://tizibase.vip/clients/clash-verge/,Clash Verge下载;Clash Verge配置,P0,high,归口 Clash Verge 百科页,serp_research+user_seed,unknown,2026-12-06,published
+Mihomo机场,Clash生态,informational,https://tizibase.vip/clients/clash-meta/,Clash Meta;Mihomo配置,P1,medium,归口 Clash Meta / Mihomo 专题页,user_seed,unknown,2026-12-06,published
+Clash配置教程,Clash生态,informational,https://tizibase.vip/clients/clash-verge/,Clash订阅导入;TUN模式设置,P1,high,包含分流规则、服务模式与常见报错排查,serp_research+user_seed,unknown,2026-12-06,published
+Clash机场推荐,Clash生态,commercial,https://tizibase.vip/clients/clash/,Clash订阅兼容性;支持Mihomo的机场,P1,high,归口 Clash 专题并联动品牌数据库筛选,user_seed,unknown,2026-12-06,published
+Clash订阅兼容性,Clash生态,informational,https://tizibase.vip/clients/clash-meta/,YAML兼容;Hysteria2订阅报错,P1,low,解释旧版内核无法解析新协议字段的原因,user_seed,unknown,2026-12-06,published
+Clash Verge服务模式安装,Clash生态,informational,https://tizibase.vip/clients/clash-verge/,TUN模式权限;Helper服务,P2,low,高频实操问题，纳入 Clash Verge 百科,serp_research+expanded,unknown,2026-12-06,published
+小火箭机场,iOS生态,commercial_investigation,https://tizibase.vip/clients/shadowrocket/,Shadowrocket机场;小火箭订阅,P0,high,中文 iOS 最高频词，与 Shadowrocket 合并为单一强专题,user_seed,unknown,2026-12-06,published
+Shadowrocket机场,iOS生态,commercial_investigation,https://tizibase.vip/clients/shadowrocket/,小火箭机场;Shadowrocket订阅,P0,high,归口 Shadowrocket 百科页,user_seed,unknown,2026-12-06,published
+Quantumult X机场,iOS生态,informational,https://tizibase.vip/clients/quantumult-x/,圈X订阅;QX资源解析器,P0,medium,重点讲清 QX 订阅格式转换与分流脚本特性,user_seed,unknown,2026-12-06,published
+Stash机场,iOS生态,informational,https://tizibase.vip/clients/stash/,Stash配置;iOS Clash客户端,P1,medium,强调对 Clash YAML 的原生兼容优势,user_seed,unknown,2026-12-06,published
+iPhone机场客户端,iOS生态,informational,https://tizibase.vip/platform/ios/,iOS机场客户端;苹果手机机场客户端,P0,high,归口 iOS 系统专题并横向对比 4 款工具,user_seed,unknown,2026-12-06,published
+iOS机场客户端,iOS生态,informational,https://tizibase.vip/platform/ios/,iPhone机场客户端;外区App Store客户端,P0,high,归口 iOS 系统专题,user_seed,unknown,2026-12-06,published
+Shadowrocket订阅,iOS生态,informational,https://tizibase.vip/clients/shadowrocket/,小火箭怎么导入订阅;小火箭更新节点,P1,high,包含扫码导入、剪贴板导入与自动更新设置,user_seed,unknown,2026-12-06,published
+小火箭订阅,iOS生态,informational,https://tizibase.vip/clients/shadowrocket/,Shadowrocket订阅;小火箭配置,P1,high,归口 Shadowrocket 百科页,user_seed,unknown,2026-12-06,published
+苹果手机机场客户端,iOS生态,informational,https://tizibase.vip/platform/ios/,iOS机场客户端;小火箭;Stash,P1,high,归口 iOS 系统专题,user_seed,unknown,2026-12-06,published
+小火箭和Stash哪个好,iOS生态,informational,https://tizibase.vip/platform/ios/,Shadowrocket vs Stash;iOS客户端对比,P2,medium,在 iOS 系统专题中提供客观功能对比表,expanded,unknown,2026-12-06,published
+Windows机场,Windows生态,informational,https://tizibase.vip/platform/windows/,机场Windows客户端;Windows机场推荐,P0,high,归口 Windows 系统专题,user_seed,unknown,2026-12-06,published
+机场Windows客户端,Windows生态,informational,https://tizibase.vip/platform/windows/,Clash Verge Windows;V2RayN,P0,high,覆盖 Win10/11 客户端推荐与代理模式说明,user_seed,unknown,2026-12-06,published
+V2RayN机场,Windows生态,informational,https://tizibase.vip/clients/v2rayn/,V2RayN怎么使用;v2rayN教程,P0,high,归口 V2RayN 百科页，含多内核调度说明,user_seed,unknown,2026-12-06,published
+Clash Verge Windows,Windows生态,informational,https://tizibase.vip/clients/clash-verge/,Clash Verge Rev Windows安装,P1,high,归口 Clash Verge 百科页,user_seed,unknown,2026-12-06,published
+Windows客户端教程,Windows生态,informational,https://tizibase.vip/platform/windows/,Windows代理设置;TUN模式配置,P1,medium,归口 Windows 系统专题,user_seed,unknown,2026-12-06,published
+Windows机场推荐,Windows生态,commercial,https://tizibase.vip/platform/windows/,Windows机场;Windows梯子,P1,high,归口 Windows 系统专题并联动品牌数据库,user_seed,unknown,2026-12-06,published
+Mac机场,Mac生态,informational,https://tizibase.vip/platform/mac/,机场Mac客户端;macOS客户端,P0,medium,归口 Mac 系统专题，覆盖 Apple Silicon 适配,user_seed,unknown,2026-12-06,published
+机场Mac客户端,Mac生态,informational,https://tizibase.vip/platform/mac/,Mac机场客户端教程;macOS Clash Verge,P0,medium,归口 Mac 系统专题,user_seed,unknown,2026-12-06,published
+macOS客户端,Mac生态,informational,https://tizibase.vip/platform/mac/,Mac代理工具;Stash Mac;SFM,P1,medium,归口 Mac 系统专题,user_seed,unknown,2026-12-06,published
+Mac机场客户端教程,Mac生态,informational,https://tizibase.vip/platform/mac/,macOS终端代理;增强模式,P1,medium,涵盖系统代理、utun 增强模式与终端环境变量,user_seed,unknown,2026-12-06,published
+Android机场,Android生态,informational,https://tizibase.vip/platform/android/,安卓机场;机场安卓客户端,P0,high,与安卓机场合并归口 Android 专题,user_seed,unknown,2026-12-06,published
+安卓机场,Android生态,informational,https://tizibase.vip/platform/android/,Android机场;安卓机场推荐,P0,high,归口 Android 系统专题,user_seed,unknown,2026-12-06,published
+机场安卓客户端,Android生态,informational,https://tizibase.vip/platform/android/,v2rayNG;Clash Meta Android;SFA,P0,high,归口 Android 系统专题,user_seed,unknown,2026-12-06,published
+v2rayNG机场,Android生态,informational,https://tizibase.vip/clients/v2rayng/,v2rayNG配置教程;v2rayNG订阅,P0,high,归口 v2rayNG 百科页,user_seed,unknown,2026-12-06,published
+安卓机场推荐,Android生态,commercial,https://tizibase.vip/platform/android/,安卓梯子;Android客户端,P1,high,归口 Android 系统专题,user_seed,unknown,2026-12-06,published
+Android客户端教程,Android生态,informational,https://tizibase.vip/platform/android/,安卓分应用代理;后台保活,P1,medium,归口 Android 系统专题,user_seed,unknown,2026-12-06,published
+Linux机场,Linux生态,informational,https://tizibase.vip/platform/linux/,Linux机场客户端;liunx机场(拼写变体),P0,medium,规范统一为 Linux，/platform/liunx/ 做 301 重定向,user_seed,unknown,2026-12-06,published
+Linux机场客户端,Linux生态,informational,https://tizibase.vip/platform/linux/,Linux代理客户端;Mihomo Linux,P0,medium,归口 Linux 系统专题,user_seed,unknown,2026-12-06,published
+Linux代理客户端,Linux生态,informational,https://tizibase.vip/platform/linux/,sing-box Linux;Clash Verge Linux,P1,medium,归口 Linux 系统专题,user_seed,unknown,2026-12-06,published
+sing-box Linux,Linux生态,informational,https://tizibase.vip/clients/sing-box/,sing-box systemd;Linux TUN,P1,low,在 sing-box 百科与 Linux 专题双向关联,user_seed,unknown,2026-12-06,published
+Linux配置教程,Linux生态,informational,https://tizibase.vip/platform/linux/,Linux透明代理;HTTP_PROXY设置,P1,medium,归口 Linux 系统专题,user_seed,unknown,2026-12-06,published
+ChatGPT机场,AI与流媒体,commercial_investigation,https://tizibase.vip/use-cases/ai/,Claude机场;Gemini机场;AI应用访问,P0,high,核心痛点是地区限制、IP 风控与 App 端分流规则,user_seed,unknown,2026-12-06,published
+Claude机场,AI与流媒体,commercial_investigation,https://tizibase.vip/use-cases/ai/,Claude封号预防;干净IP,P0,high,强调固定地区落地与低污染 IP 的重要性,user_seed,unknown,2026-12-06,published
+Gemini机场,AI与流媒体,commercial_investigation,https://tizibase.vip/use-cases/ai/,Gemini地区支持;Google AI访问,P1,medium,纳入 AI 应用访问专题,user_seed,unknown,2026-12-06,published
+Netflix机场,AI与流媒体,commercial_investigation,https://tizibase.vip/use-cases/streaming/,Disney+机场;流媒体解锁,P0,high,解释非自制剧与自制剧解锁差异、原生 IP 与 DNS 解锁原理,user_seed,unknown,2026-12-06,published
+Disney+机场,AI与流媒体,commercial_investigation,https://tizibase.vip/use-cases/streaming/,Netflix机场;流媒体解锁,P1,medium,归口流媒体解锁专题,user_seed,unknown,2026-12-06,published
+AI应用访问,AI与流媒体,informational,https://tizibase.vip/use-cases/ai/,机场AI兼容性;AI客户端连接问题,P0,medium,覆盖网页端、桌面端与 CLI/API 代理配置,user_seed,unknown,2026-12-06,published
+流媒体解锁,AI与流媒体,informational,https://tizibase.vip/use-cases/streaming/,原生IP解锁;DNS分流解锁,P0,medium,拆解检测机制与常见误区,user_seed,unknown,2026-12-06,published
+机场AI兼容性,AI与流媒体,informational,https://tizibase.vip/use-cases/ai/,AI应用访问;IP纯净度,P1,low,归口 AI 应用访问专题,user_seed,unknown,2026-12-06,published
+AI客户端连接问题,AI与流媒体,informational,https://tizibase.vip/use-cases/ai/,AI桌面端不走代理;TUN模式,P1,low,讲解 Electron/CLI 工具需要 TUN 或环境变量的原因,user_seed,unknown,2026-12-06,published
+机场订阅怎么使用,长尾问题,informational,https://tizibase.vip/knowledge/subscription-guide/,机场订阅链接;机场节点更新,P0,high,新手最高频入口词，建立独立深度知识页,user_seed,unknown,2026-12-06,published
+机场订阅链接,长尾问题,informational,https://tizibase.vip/knowledge/subscription-guide/,订阅格式;Base64;YAML,P1,medium,归口机场订阅知识页,user_seed,unknown,2026-12-06,published
+机场节点更新,长尾问题,informational,https://tizibase.vip/knowledge/subscription-guide/,自动更新订阅;订阅拉取失败,P1,medium,归口机场订阅知识页,user_seed,unknown,2026-12-06,published
+机场流量怎么算,长尾问题,informational,https://tizibase.vip/knowledge/traffic-and-multiplier/,节点倍率是什么意思;上下行流量,P0,medium,解释双向计费、流量重置周期与倍率扣减公式,user_seed,unknown,2026-12-06,published
+节点倍率是什么意思,长尾问题,informational,https://tizibase.vip/knowledge/traffic-and-multiplier/,机场倍率;0.5x;2x专线倍率,P0,medium,清晰举例说明不同倍率下的实际可用流量,user_seed,unknown,2026-12-06,published
+机场延迟,长尾问题,informational,https://tizibase.vip/knowledge/latency-and-packet-loss/,节点丢包;TCP Ping;URL Test,P1,medium,区分 ICMP、TCPing 与真连接 URL-Test 的测量差异,user_seed,unknown,2026-12-06,published
+节点丢包,长尾问题,informational,https://tizibase.vip/knowledge/latency-and-packet-loss/,晚高峰丢包;TCP重传,P1,medium,归口延迟与丢包知识页,user_seed,unknown,2026-12-06,published
+晚高峰速度,长尾问题,informational,https://tizibase.vip/routes/peak-hours/,晚高峰稳定性;晚高峰卡顿,P1,medium,归口晚高峰专题,user_seed,unknown,2026-12-06,published
+DNS问题,长尾问题,informational,https://tizibase.vip/knowledge/dns-and-proxy-routing/,DNS泄漏;Fake-IP;Redir-Host,P0,medium,深度讲解代理环境下的 DNS 解析链路与污染规避,user_seed,unknown,2026-12-06,published
+Clash无法连接,长尾问题,informational,https://tizibase.vip/troubleshooting/,客户端无法联网;订阅更新失败,P0,high,归口故障排查中心,user_seed,unknown,2026-12-06,published
+TUN模式,长尾问题,informational,https://tizibase.vip/knowledge/dns-and-proxy-routing/,系统代理和TUN区别;虚拟网卡,P0,medium,对比系统代理与 TUN 模式的原理与适用软件,user_seed,unknown,2026-12-06,published
+系统代理,长尾问题,informational,https://tizibase.vip/knowledge/dns-and-proxy-routing/,TUN模式;HTTP代理端口,P1,medium,归口 DNS 与代理路由知识页,user_seed,unknown,2026-12-06,published
+订阅兼容性,长尾问题,informational,https://tizibase.vip/knowledge/subscription-guide/,订阅转换;Mihomo兼容,P1,low,归口机场订阅知识页,user_seed,unknown,2026-12-06,published
+机场客户端怎么选,长尾问题,informational,https://tizibase.vip/clients/,客户端对比;各系统客户端推荐,P0,high,归口客户端百科首页并配系统切换器,user_seed,unknown,2026-12-06,published
+小火箭怎么导入订阅,长尾问题,informational,https://tizibase.vip/clients/shadowrocket/,Shadowrocket订阅;小火箭教程,P1,high,归口 Shadowrocket 百科页,user_seed,unknown,2026-12-06,published
+V2RayN怎么使用,长尾问题,informational,https://tizibase.vip/clients/v2rayn/,V2RayN教程;V2RayN订阅导入,P1,high,归口 V2RayN 百科页,user_seed,unknown,2026-12-06,published
+v2rayNG配置教程,长尾问题,informational,https://tizibase.vip/clients/v2rayng/,v2rayNG订阅;v2rayNG分流,P1,high,归口 v2rayNG 百科页,user_seed,unknown,2026-12-06,published
+sing-box客户端怎么用,长尾问题,informational,https://tizibase.vip/clients/sing-box/,SFI;SFA;SFM配置,P2,medium,归口 sing-box 客户端百科页,expanded,unknown,2026-12-06,published
+Fake-IP和Redir-Host区别,长尾问题,informational,https://tizibase.vip/knowledge/dns-and-proxy-routing/,Clash DNS模式;Fake-IP原理,P2,low,满足中高级用户的 DNS 排错需求,expanded,unknown,2026-12-06,published
+机场节点全部超时怎么办,长尾问题,informational,https://tizibase.vip/troubleshooting/,节点timeout;系统时间不同步,P1,medium,提供结构化排错清单（时间、订阅、本地网络、DNS）,expanded,unknown,2026-12-06,published
+为什么电脑开代理后浏览器无法上网,长尾问题,informational,https://tizibase.vip/troubleshooting/,系统代理残留;端口冲突,P1,medium,常见代理退出未清理注册表/系统代理问题,expanded,unknown,2026-12-06,published
+Clash规则模式和全局模式区别,长尾问题,informational,https://tizibase.vip/clients/clash/,Rule模式;Global模式;Direct模式,P1,medium,新手必懂基础分流逻辑,expanded,unknown,2026-12-06,published
+订阅链接打不开怎么办,长尾问题,informational,https://tizibase.vip/troubleshooting/,订阅被墙;备用订阅域名,P1,medium,提供安全排查与官方渠道核实步骤,expanded,unknown,2026-12-06,published
+代理客户端安全注意事项,长尾问题,informational,https://tizibase.vip/guides/,开源校验;谨防假冒下载站,P1,low,提醒从官方 GitHub Releases 或官方商店获取安装包,expanded,unknown,2026-12-06,published
+Git和终端怎么走代理,长尾问题,informational,https://tizibase.vip/platform/mac/,HTTP_PROXY;SOCKS5终端代理,P2,low,开发者高频需求，纳入 Mac/Linux/Windows 专题,expanded,unknown,2026-12-06,published
+机场评测方法是什么,长尾问题,informational,https://tizibase.vip/lab/,评测证据体系;测速局限,P2,low,建立网站专业可信度的核心 E-E-A-T 页面,expanded,unknown,2026-12-06,published
+机场新手入门指南,长尾问题,informational,https://tizibase.vip/guides/,新手怎么用机场;科学上网基础概念,P0,medium,归口新手教程中心总览页,expanded,unknown,2026-12-06,published
+机场常见问题汇总,长尾问题,informational,https://tizibase.vip/faq/,机场FAQ;客户端FAQ,P1,medium,归口全站 FAQ 汇总页,expanded,unknown,2026-12-06,published
+机场设备数限制是什么意思,长尾问题,informational,https://tizibase.vip/knowledge/traffic-and-multiplier/,在线IP限制;同时在线设备,P2,low,区分“设备数”与“同时在线公网 IP 数”的计算逻辑,expanded,unknown,2026-12-06,published
+为什么测速很快看视频却卡,长尾问题,informational,https://tizibase.vip/knowledge/latency-and-packet-loss/,单线程速度;多线程测速;晚高峰抖动,P1,medium,解释单线程吞吐与多并发测速图的差异,expanded,unknown,2026-12-06,published
+机场订阅转换安全吗,长尾问题,informational,https://tizibase.vip/knowledge/subscription-guide/,后端转换风险;原生订阅优先,P2,low,提醒不要随意向未知第三方公共后端提交个人订阅链接,expanded,unknown,2026-12-06,published
+机场和VPN有什么区别,长尾问题,informational,https://tizibase.vip/guides/,代理协议与VPN区别;分流优势,P1,high,新手常见入门问题，清晰对比传输层与分流粒度,expanded,unknown,2026-12-06,published
+如何检查DNS是否泄漏,长尾问题,informational,https://tizibase.vip/knowledge/dns-and-proxy-routing/,DNS泄漏检测;DoH配置,P2,low,归口 DNS 与代理路由知识页,expanded,unknown,2026-12-06,published
+iOS外区Apple ID与客户端获取,长尾问题,informational,https://tizibase.vip/platform/ios/,美区App Store;小火箭正版,P1,medium,合规客观说明正版商店下载与防盗版提示,expanded,unknown,2026-12-06,published
+安卓分应用代理怎么设置,长尾问题,informational,https://tizibase.vip/platform/android/,白名单模式;绕过局域网,P2,low,纳入 Android 系统教程,expanded,unknown,2026-12-06,published
+Linux无头服务器怎么配代理,长尾问题,informational,https://tizibase.vip/platform/linux/,systemd服务;sing-box CLI,P2,low,纳入 Linux 系统教程,expanded,unknown,2026-12-06,published
+Windows UWP应用不走代理怎么办,长尾问题,informational,https://tizibase.vip/platform/windows/,UWP环回豁免;TUN模式,P2,low,纳入 Windows 系统教程与故障排查,expanded,unknown,2026-12-06,published
+macOS提示已损坏无法打开客户端,长尾问题,informational,https://tizibase.vip/platform/mac/,xattr隔离属性;Gatekeeper,P2,low,纳入 Mac 系统教程常见问题,expanded,unknown,2026-12-06,published
+YouTube 4K缓冲需要多少带宽,长尾问题,informational,https://tizibase.vip/use-cases/streaming/,流媒体码率;单线程速度,P2,low,纳入流媒体专题,expanded,unknown,2026-12-06,published
+ChatGPT提示Access Denied怎么办,长尾问题,informational,https://tizibase.vip/use-cases/ai/,Cloudflare风控;切换洁净落地IP,P1,medium,纳入 AI 应用访问专题,expanded,unknown,2026-12-06,published
+机场节点地区怎么选,长尾问题,informational,https://tizibase.vip/airport/selection-guide/,香港节点;日本节点;新加坡节点;美国节点,P1,medium,对比港日新美欧节点的延迟与服务兼容差异,expanded,unknown,2026-12-06,published
+香港节点和美国节点区别,长尾问题,informational,https://tizibase.vip/airport/selection-guide/,物理延迟;AI地区限制,P2,low,香港延迟低但部分 AI 服务受限，美国/日本更适合 AI,expanded,unknown,2026-12-06,published
+日本节点和新加坡节点对比,长尾问题,informational,https://tizibase.vip/airport/selection-guide/,亚太节点选择;晚高峰表现,P2,low,纳入机场选购指南,expanded,unknown,2026-12-06,published
+机场订阅过期后怎么办,长尾问题,informational,https://tizibase.vip/troubleshooting/,续费后刷新订阅;缓存清理,P2,low,纳入故障排查中心,expanded,unknown,2026-12-06,published
+路由器能用机场订阅吗,长尾问题,informational,https://tizibase.vip/clients/clash-meta/,OpenWrt Mihomo;旁路由,P2,medium,在 Mihomo 内核专题中说明路由器生态边界,expanded,unknown,2026-12-06,published
+机场测速为什么和日常体验不一致,长尾问题,informational,https://tizibase.vip/lab/,单次测速局限;长期监控,P2,low,纳入评测方法与实验室页面,expanded,unknown,2026-12-06,published
+机场商业推广披露说明,品牌与合规,navigational,https://tizibase.vip/disclosure/,推广链接说明;客观评测分离,P2,low,增强 E-E-A-T 透明度与用户信任,expanded,unknown,2026-12-06,published
+梯子基地官网,品牌与合规,navigational,https://tizibase.vip/,TIZI BASE;tizibase.vip,P0,low,品牌核心导航词,expanded,unknown,2026-12-06,published
+TIZI BASE,品牌与合规,navigational,https://tizibase.vip/,梯子基地;CURATED NETWORK INDEX,P0,low,英文品牌核心导航词,expanded,unknown,2026-12-06,published
+机场协议哪个最省电,代理协议,informational,https://tizibase.vip/protocol/compare/,移动端耗电;AEAD与TLS开销,P2,low,纳入协议综合比较页,expanded,unknown,2026-12-06,published
+QUIC代理在运营商下为什么限速,代理协议,informational,https://tizibase.vip/protocol/sing-box/,UDP QoS;Hysteria2限速,P2,low,客观分析 UDP QoS 现象及应对思路,expanded,unknown,2026-12-06,published
+Shadowsocks 2022有什么改进,代理协议,informational,https://tizibase.vip/protocol/ss/,SS-2022;重放攻击防护,P2,low,纳入 SS 协议百科,expanded,unknown,2026-12-06,published
+VMess和VLESS哪个好,代理协议,informational,https://tizibase.vip/protocol/v2ray/,V2Ray协议演进;无重复加密,P1,medium,纳入 V2Ray 协议百科,expanded,unknown,2026-12-06,published
+Clash Verge内存占用高吗,Clash生态,informational,https://tizibase.vip/clients/clash-verge/,Tauri vs Electron;轻量化客户端,P2,low,对比 Tauri 架构与传统 Electron 客户端的资源消耗,expanded,unknown,2026-12-06,published
+Quantumult X需要买吗,iOS生态,informational,https://tizibase.vip/clients/quantumult-x/,圈X定价;QX适用人群,P2,low,客观说明正版一次性买断与进阶定位,expanded,unknown,2026-12-06,published
+v2rayN切换sing-box内核教程,Windows生态,informational,https://tizibase.vip/clients/v2rayn/,多内核调度;Xray切换sing-box,P2,low,纳入 V2RayN 百科页,expanded,unknown,2026-12-06,published
+v2rayNG如何设置绕过中国大陆,Android生态,informational,https://tizibase.vip/clients/v2rayng/,GeoIP;GeoSite分流,P2,low,纳入 v2rayNG 百科页,expanded,unknown,2026-12-06,published
+机场入口IP被封怎么判断,线路技术,informational,https://tizibase.vip/troubleshooting/,端口阻断;入口维护公告,P2,low,纳入故障排查中心,expanded,unknown,2026-12-06,published
+多入口BGP机场的优势,线路技术,informational,https://tizibase.vip/routes/bgp/,入口容灾;南北分流,P2,low,纳入 BGP 机场专题,expanded,unknown,2026-12-06,published
+跨境办公稳定网络方案,核心机场,informational,https://tizibase.vip/airport/stable/,稳定机场;专线冗余,P2,low,纳入稳定机场专题,expanded,unknown,2026-12-06,published
+学生党便宜机场怎么选,核心机场,commercial_investigation,https://tizibase.vip/airport/cheap/,便宜机场;小流量月付,P1,medium,纳入便宜机场专题,expanded,unknown,2026-12-06,published
+大流量4K视频机场要求,核心机场,informational,https://tizibase.vip/airport/value/,高性价比机场;大流量套餐,P2,low,纳入性价比机场专题,expanded,unknown,2026-12-06,published
+机场评测历史记录查询,品牌与合规,informational,https://tizibase.vip/reviews/,历史变更日志;品牌档案,P2,low,纳入机场评测中心,expanded,unknown,2026-12-06,published
+机场资料更新时间说明,品牌与合规,informational,https://tizibase.vip/editorial-policy/,编辑原则;复核周期,P2,low,纳入编辑原则页面,expanded,unknown,2026-12-06,published

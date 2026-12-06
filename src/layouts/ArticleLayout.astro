@@ -1,0 +1,476 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SOURCE_TYPE_LABELS } from '@data/brands/schema';
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  type BreadcrumbItem,
+} from '@utils/seo';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface SourceItem {
+  name: string;
+  url?: string;
+  type: keyof typeof SOURCE_TYPE_LABELS;
+  date: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  routePath: string;
+  sectionLabel: string;
+  category: string;
+  primaryKeyword: string;
+  supportingKeywords?: string[];
+  directAnswer: string;
+  publishedAt: string;
+  updatedAt: string;
+  evidenceStatus: string;
+  articleType?: 'Article' | 'TechArticle' | 'BlogPosting';
+  diagram?: { src: string; alt: string; caption: string };
+  faqs?: Array<{ q: string; a: string }>;
+  sources?: SourceItem[];
+  relatedLinks?: Array<{ title: string; href: string; tag?: string }>;
+  headings: Heading[];
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description,
+  routePath,
+  sectionLabel,
+  primaryKeyword,
+  supportingKeywords = [],
+  directAnswer,
+  publishedAt,
+  updatedAt,
+  evidenceStatus,
+  articleType = 'Article',
+  diagram,
+  faqs = [],
+  sources = [],
+  relatedLinks = [],
+  headings,
+  breadcrumbs,
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const canonicalUrl = buildCanonical(routePath);
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildArticleJsonLd({
+    type: articleType,
+    title,
+    description,
+    canonicalUrl,
+    publishedAt,
+    updatedAt,
+    keywords: [primaryKeyword, ...supportingKeywords],
+  }),
+  buildFaqJsonLd(faqs),
+];
+
+const evidenceMap: Record<string, string> = {
+  verified: '资料已核实',
+  partially_verified: '部分待核实',
+  historical: '历史归档资料',
+  unverified: '待核实',
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={routePath}
+  ogType="article"
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  jsonLd={jsonLd}
+  showReadingProgress={true}
+>
+  <article class="container article-page fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      {
+        breadcrumbs.map((b, idx) => (
+          <>
+            {idx > 0 && <span class="breadcrumb__sep">/</span>}
+            {idx === breadcrumbs.length - 1 ? (
+              <span aria-current="page">{b.name}</span>
+            ) : (
+              <a href={b.href}>{b.name}</a>
+            )}
+          </>
+        ))
+      }
+    </nav>
+
+    <header class="article-header">
+      <div class="article-header__meta">
+        <span class="tag tag--accent">{sectionLabel}</span>
+        <span class="tag tag--mono">关键词：{primaryKeyword}</span>
+        <span class="tag">{evidenceMap[evidenceStatus] || evidenceStatus}</span>
+      </div>
+      <h1 class="article-header__title">{title}</h1>
+      <p class="article-header__desc">{description}</p>
+      <div class="article-header__dates">
+        <span>发布日期：{publishedAt}</span>
+        <span>最近更新：{updatedAt}</span>
+        <span>编辑主体：TIZI BASE 编辑部</span>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <div class="article-main">
+        <!-- Answer-First Summary Box (GEO / AEO) -->
+        <section class="direct-answer" aria-label="核心结论摘要">
+          <div class="mono-label">DIRECT ANSWER // 核心要点速览</div>
+          <p>{directAnswer}</p>
+        </section>
+
+        {
+          diagram && (
+            <figure class="article-diagram">
+              <img src={diagram.src} alt={diagram.alt} loading="eager" width="880" height="320" />
+              <figcaption>{diagram.caption}</figcaption>
+            </figure>
+          )
+        }
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {
+          faqs.length > 0 && (
+            <section class="article-section" id="faq" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">常见问题 FAQ</h2>
+              <div class="faq-list">
+                {faqs.map((item) => (
+                  <details class="faq-item">
+                    <summary>{item.q}</summary>
+                    <div class="faq-item__body">{item.a}</div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          sources.length > 0 && (
+            <section class="article-section" id="sources" aria-labelledby="sources-heading">
+              <h2 id="sources-heading">资料来源与证据记录</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>来源名称</th>
+                      <th>来源类型</th>
+                      <th>核实/采集日期</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sources.map((s) => (
+                      <tr>
+                        <td>
+                          {s.url ? (
+                            <a href={s.url} target="_blank" rel="noopener noreferrer">
+                              {s.name}
+                            </a>
+                          ) : (
+                            s.name
+                          )}
+                        </td>
+                        <td>
+                          <span class="tag">{SOURCE_TYPE_LABELS[s.type]}</span>
+                        </td>
+                        <td class="mono-cell">{s.date}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          relatedLinks.length > 0 && (
+            <section class="article-section" aria-labelledby="related-heading">
+              <h2 id="related-heading">延伸阅读与相关专题</h2>
+              <div class="related-grid">
+                {relatedLinks.map((rel) => (
+                  <a href={rel.href} class="related-row">
+                    <span>{rel.title}</span>
+                    <span class="mono-label">{rel.tag || '专题 →'}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="article-sidebar" aria-label="文章目录与辅助索引">
+        {
+          tocHeadings.length > 0 && (
+            <div class="sidebar-box toc-box">
+              <div class="mono-label sidebar-box__title">CONTENTS // 页面目录</div>
+              <nav aria-label="文章目录">
+                <ul class="toc-list" id="article-toc">
+                  {tocHeadings.map((h) => (
+                    <li class={`toc-item toc-item--d${h.depth}`}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                  {faqs.length > 0 && (
+                    <li class="toc-item toc-item--d2">
+                      <a href="#faq">常见问题 FAQ</a>
+                    </li>
+                  )}
+                  {sources.length > 0 && (
+                    <li class="toc-item toc-item--d2">
+                      <a href="#sources">资料来源</a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            </div>
+          )
+        }
+
+        <div class="sidebar-box">
+          <div class="mono-label sidebar-box__title">QUICK INDEX // 快捷入口</div>
+          <ul class="sidebar-links">
+            <li><a href="/brands/">进入机场品牌数据库</a></li>
+            <li><a href="/airport/compare/">多品牌套餐参数对比</a></li>
+            <li><a href="/clients/">全平台客户端百科</a></li>
+            <li><a href="/lab/">查看本站评测方法</a></li>
+            <li><a href="/disclosure/">商业推广披露说明</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-page {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+
+  .article-header {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-base);
+    margin-bottom: var(--space-8);
+  }
+
+  .article-header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .article-header__title {
+    margin-bottom: var(--space-3);
+  }
+
+  .article-header__desc {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin-bottom: var(--space-4);
+  }
+
+  .article-header__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .direct-answer {
+    border: 1px solid var(--border-accent);
+    background: var(--bg-surface);
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .direct-answer p {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.78;
+    color: var(--text-main);
+  }
+
+  .article-diagram {
+    margin: 0 0 var(--space-6);
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    padding: var(--space-3);
+  }
+
+  .article-diagram figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .article-section {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-base);
+  }
+
+  .mono-cell {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-base);
+    border-left: 1px solid var(--border-base);
+  }
+
+  .related-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-right: 1px solid var(--border-base);
+    border-bottom: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--text-sm);
+  }
+
+  .related-row:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .sidebar-box {
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    padding: var(--space-4);
+  }
+
+  .sidebar-box__title {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+
+  .toc-item a {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    padding: 0.15rem 0 0.15rem 0.5rem;
+    border-left: 2px solid transparent;
+  }
+
+  .toc-item a:hover,
+  .toc-item a.is-current {
+    color: var(--text-main);
+    border-left-color: var(--accent);
+  }
+
+  .toc-item--d3 a {
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .sidebar-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 980px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .article-sidebar {
+      position: static;
+    }
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Active TOC highlight on scroll
+  const tocLinks = Array.from(document.querySelectorAll('#article-toc a'));
+  if (tocLinks.length) {
+    const headings = tocLinks
+      .map((a) => {
+        const id = a.getAttribute('href')?.slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((l) => l.classList.remove('is-current'));
+            const active = tocLinks.find((l) => l.getAttribute('href') === `#${entry.target.id}`);
+            active?.classList.add('is-current');
+          }
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    );
+
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>

@@ -1,0 +1,236 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllBrands } from '@data/brands';
+import { SOURCE_TYPE_LABELS, VERIFICATION_STATUS_LABELS, type AirportBrand } from '@data/brands/schema';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+export function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: AirportBrand;
+}
+
+const { brand } = Astro.props;
+const isDraft = brand.verificationStatus !== 'published';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌数据库', href: '/brands/' },
+  { name: brand.brandName, href: `/brands/${brand.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName} 品牌档案、原价套餐与优惠码 ${brand.couponCode || ''}`.trim()}
+  description={brand.description}
+  canonicalPath={`/brands/${brand.slug}/`}
+  noindex={isDraft}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container brand-detail fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/brands/">品牌数据库</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">{brand.brandName}</span>
+    </nav>
+
+    <header class="brand-header">
+      <div class="brand-header__top">
+        <span class="mono-label">
+          BRAND RECORD // {brand.commercialPriority ? `RANK #${brand.commercialPriority}` : brand.brandId.toUpperCase()}
+        </span>
+        <span class={`tag ${!isDraft ? 'tag--accent' : ''}`}>
+          {VERIFICATION_STATUS_LABELS[brand.verificationStatus]}
+        </span>
+        {brand.isSponsored && <span class="tag">含商业推广链接（Sponsored）</span>}
+        {brand.couponCode && <span class="tag tag--accent tag--mono">优惠码：{brand.couponCode}</span>}
+      </div>
+      <h1>{brand.brandName} — 品牌档案与套餐明细</h1>
+      <p class="brand-header__desc">{brand.description}</p>
+
+      {
+        brand.rankingReason && (
+          <div class="notice-box">
+            <div class="notice-box__title">为什么排在第 {brand.commercialPriority} 位</div>
+            <p>{brand.rankingReason}</p>
+          </div>
+        )
+      }
+
+      <div class="brand-actions">
+        {
+          brand.affiliateUrl && (
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="btn btn--primary"
+            >
+              前往 {brand.brandName}（推广直达）
+            </a>
+          )
+        }
+        {
+          brand.couponCode && (
+            <button type="button" class="btn" id="detail-copy-coupon" data-code={brand.couponCode}>
+              复制优惠码：{brand.couponCode}
+            </button>
+          )
+        }
+        {
+          brand.reviewUrl && (
+            <a href={brand.reviewUrl} class="btn">
+              阅读 5,000 字深度测评 →
+            </a>
+          )
+        }
+        <a href="/airport/compare/" class="btn">与其他品牌横向对比</a>
+      </div>
+    </header>
+
+    <section class="detail-section">
+      <h2>固定套餐明细（打折前原价，下单可叠加优惠码 {brand.couponCode || '—'}）</h2>
+      {brand.featuredPlanNote && <p class="section-note"><strong>选购建议：</strong>{brand.featuredPlanNote}</p>}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>周期</th>
+              <th>打折前原价</th>
+              <th>流量额度</th>
+              <th>重置周期</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              brand.plans.map((p) => (
+                <tr class={p.isFeatured ? 'featured-row' : ''}>
+                  <td>
+                    <strong>{p.planName}</strong>
+                    {p.isFeatured && <span class="tag tag--accent" style="margin-left:0.4rem">首推</span>}
+                  </td>
+                  <td class="mono-cell">{p.billingCycle}</td>
+                  <td class="mono-cell">{p.priceCny !== null ? `¥${p.priceCny}` : '待核实'}</td>
+                  <td class="mono-cell">{p.trafficLabel || (p.trafficGb !== null ? `${p.trafficGb} GB` : '待核实')}</td>
+                  <td>{p.trafficCycle}</td>
+                  <td>{p.notes}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>技术与兼容参数档案</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th>综合排位</th>
+              <td class="mono-cell">#{brand.commercialPriority ?? '—'}</td>
+              <th>最近更新时间</th>
+              <td class="mono-cell">{brand.lastUpdated}</td>
+            </tr>
+            <tr>
+              <th>线路类型</th>
+              <td>{brand.routes.join(' / ')}</td>
+              <th>支持协议</th>
+              <td>{brand.protocols.join(' / ')}</td>
+            </tr>
+            <tr>
+              <th>IP 属性</th>
+              <td>{brand.ipTypes.join(' / ')}</td>
+              <th>兼容平台</th>
+              <td>{brand.platforms.join(' · ')}</td>
+            </tr>
+            <tr>
+              <th>AI 兼容</th>
+              <td>{brand.aiCompatibility.join(' / ')}</td>
+              <th>流媒体支持</th>
+              <td>{brand.streamingSupport.join(' / ')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>实测状态与局限披露</h2>
+      <div class="notice-box">
+        <div class="notice-box__title">实测状态：{brand.performance.testStatus === 'not_tested' ? '尚未完成本站独立测速（不编造测速图）' : brand.performance.testStatus}</div>
+        <p>{brand.performance.summary}</p>
+        <p>说明：{brand.performance.limitations}</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>资料来源与证据追溯</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>来源名称</th>
+              <th>来源类型</th>
+              <th>采集日期</th>
+              <th>核实状态</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              brand.sourceRecords.map((sr) => (
+                <tr>
+                  <td>{sr.sourceName}</td>
+                  <td><span class="tag">{SOURCE_TYPE_LABELS[sr.sourceType]}</span></td>
+                  <td class="mono-cell">{sr.collectedAt}</td>
+                  <td class="mono-cell">{sr.evidenceStatus}</td>
+                  <td>{sr.notes}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .brand-detail { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .brand-header { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-8); }
+  .brand-header__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: var(--space-3); }
+  .brand-header__desc { max-width: 780px; color: var(--text-secondary); margin-bottom: var(--space-4); }
+  .brand-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+  .detail-section { margin-bottom: var(--space-8); }
+  .section-note { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-3); }
+  .featured-row { background: var(--bg-accent-subtle); }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); }
+</style>
+
+<script>
+  const btn = document.getElementById('detail-copy-coupon');
+  btn?.addEventListener('click', async () => {
+    const code = btn.getAttribute('data-code') || '';
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = `已复制优惠码：${code}`;
+      setTimeout(() => {
+        btn.textContent = `复制优惠码：${code}`;
+      }, 1600);
+    } catch {
+      // fallback
+    }
+  });
+</script>

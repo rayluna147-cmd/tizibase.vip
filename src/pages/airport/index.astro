@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandDatabaseExplorer from '@components/BrandDatabaseExplorer.astro';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildCanonical } from '@utils/seo';
+
+const airportArticles = (
+  await getCollection(
+    'articles',
+    ({ data }) => !data.draft && (data.category === 'airport' || data.routePath.startsWith('/ladder/')),
+  )
+).sort((a, b) => a.data.routePath.localeCompare(b.data.routePath));
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场推荐中心', href: '/airport/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: '机场推荐中心｜TIZI BASE 梯子基地',
+    description: '汇总机场推荐指南、梯子推荐、排行榜、对比工具、性价比/便宜/稳定机场专题与选购方法论。',
+    canonicalUrl: buildCanonical('/airport/'),
+    items: airportArticles.map((a) => ({ name: a.data.title, href: a.data.routePath })),
+  }),
+];
+---
+
+<BaseLayout
+  title="机场推荐中心｜指南、排行、对比与品牌数据库"
+  description="TIZI BASE 机场推荐中心：整合机场推荐、梯子推荐、排行榜、对比工具、性价比/便宜/稳定机场分析及可扩展品牌数据库。"
+  canonicalPath="/airport/"
+  jsonLd={jsonLd}
+>
+  <section class="container page-wrap fade-in">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">机场推荐中心</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="mono-label">SECTION 01 // AIRPORT RECOMMENDATION HUB</span>
+      <h1>机场推荐中心</h1>
+      <p>
+        围绕中文用户的核心选购场景，按综合推荐、稳定性、性价比、低价风险控制与多品牌参数对比组织资料。
+        所有品牌数据与商业合作披露严格分离。
+      </p>
+    </header>
+
+    <div class="table-wrap" style="margin-bottom: var(--space-10);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>专题标题</th>
+            <th>主攻关键词</th>
+            <th>内容摘要</th>
+            <th>更新时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            airportArticles.map((art) => (
+              <tr>
+                <td><a href={art.data.routePath}><strong>{art.data.title}</strong></a></td>
+                <td><span class="tag">{art.data.primaryKeyword}</span></td>
+                <td class="cell-desc">{art.data.description}</td>
+                <td class="mono-cell">{art.data.updatedAt}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <td><a href="/airport/compare/"><strong>机场品牌横向对比工具</strong></a></td>
+            <td><span class="tag">机场对比</span></td>
+            <td class="cell-desc">选择 2–3 家品牌并排比对月付价格、月流量、线路架构与协议支持。</td>
+            <td class="mono-cell">2026-12-06</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-bottom: var(--space-4);">品牌数据库实时索引</h2>
+    <BrandDatabaseExplorer compact={true} />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-top: var(--space-8); padding-bottom: var(--space-10); }
+  .page-head { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-base); margin-bottom: var(--space-6); }
+  .page-head p { max-width: 780px; color: var(--text-secondary); margin: 0; }
+  .cell-desc { font-size: var(--text-xs); color: var(--text-secondary); }
+  .mono-cell { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+</style>
