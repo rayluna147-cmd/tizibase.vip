@@ -98,7 +98,7 @@ relatedLinks:
 
 ### 1. 光年梯（#1，优惠码 `GNT80`）：把“便宜”和“够用”平衡得最好
 
-官网直达：<a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>｜档案：[光年梯测评页](/reviews/guangnianti/)
+官网直达：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>｜档案：[光年梯测评页](/reviews/guangnianti/)
 
 对预算敏感的用户来说，光年梯给出了两条极其顺手的路。如果你能接受不到一百块的一次性年付，它首推的限时年付小包原价 **89 元/年、每月 50G**，平摊到每个月仅 7.42 元，再叠加优惠码 `GNT80`，几乎把全年刚性支出压到了两杯咖啡的价格。如果你的习惯是“第一单绝不买年付”，或者每个月 50G 不太够用，它的常规月付基础档是 **18 元/120G**，比 15 元档只贵 3 块钱，流量却直接翻倍还多出 20G，折合原价单 GB 只有 0.15 元。往上看它还有晋级 34 元/220G、专业 68 元/450G 以及至尊 130 元/月（流量待核实）。对新手和学生党，稳妥的节奏是先花 18 元月付测一周晚高峰，觉得顺手下个月再看要不要切 89 元年付小包。
 

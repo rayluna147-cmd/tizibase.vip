@@ -121,7 +121,7 @@ rules:
 很多人一上来就买几百 GB 的大包，结果月底看账单，写代码调用 AI 一整个月才用掉 25GB。对专注研发、文档与 AI 终端的用户，选套餐时可以把重心放在“低门槛、长期省心、留一份备用防晚高峰掉链子”。
 
 结合 [梯子基地品牌数据库](/brands/) 目前已完成套餐核对的首批 6 家品牌（打折前原价，尚未执行本站独立晚高峰测速与 AI 解锁实测，建议先按月或小包自测所在宽带与目标地区节点可用度）：
-* **轻度 AI 编程与文档主力**：排位第 1 的 <a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯</a> 有 89 元/年每月 50G 的限时年付小包（优惠码 `GNT80`，月付基础 18 元 120G，见[光年梯测评](/reviews/guangnianti/)）；排位第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="noopener noreferrer sponsored">极连云</a> 有 96 元/年每月 60G 限时年付，另带 399 元 600G 不限时流量包可做长期容灾备用（优惠码 `JLY888`，见[极连云测评](/reviews/jilianyun/)）。
+* **轻度 AI 编程与文档主力**：排位第 1 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯</a> 有 89 元/年每月 50G 的限时年付小包（优惠码 `GNT80`，月付基础 18 元 120G，见[光年梯测评](/reviews/guangnianti/)）；排位第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="noopener noreferrer sponsored">极连云</a> 有 96 元/年每月 60G 限时年付，另带 399 元 600G 不限时流量包可做长期容灾备用（优惠码 `JLY888`，见[极连云测评](/reviews/jilianyun/)）。
 * **纯月付按需试水**：排位第 3 的 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="noopener noreferrer sponsored">快狸</a>（15 元 50G 起，35 元 250G 灵狸档，优惠码 `kl888`，见[快狸测评](/reviews/kuaili/)）与排位第 4 的 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="noopener noreferrer sponsored">速界</a>（15 元 50G 起，25 元 130G 极速版，优惠码 `sujie888`，见[速界测评](/reviews/sujie/)）都很适合首月低成本验货。
 
 买完首月第一件事，就是把日本或美国节点固定到 `AI-Fixed` 策略组，在工作日白天和晚上 9 点分别跑几轮 Cursor 长对话与 `curl` 握手测试，连续一周不掉链子，你的开发环境才算真正稳下来。

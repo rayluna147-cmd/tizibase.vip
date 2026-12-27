@@ -84,7 +84,7 @@ relatedLinks:
 
 ### 第 1 名：光年梯（优惠码 `GNT80`）
 
-官网直达：<a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>｜详细档案：[光年梯测评页](/reviews/guangnianti/)
+官网直达：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>｜详细档案：[光年梯测评页](/reviews/guangnianti/)
 
 把光年梯放在首批榜单的第 1 位，核心原因是它对绝大多数中文普通用户的“第一单友好度”最高。你翻看身边真正买机场的人，大概七成以上的需求就落在两个区间：要么是每月用不了多少流量的轻度用户，只希望一年花几十块钱安安静静查资料、用 AI；要么是每天稳定办公加看点视频的常规用户，月耗在 100G 到 200G 之间，希望月费别超过二十来块钱。
 

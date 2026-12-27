@@ -72,7 +72,7 @@ relatedLinks:
 
 | 排位 | 品牌 | 专属优惠码 | 新手最低试水档（原价） | 特色主力/备用档（原价） | 适合的新手类型 | 详情与入口 |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
-| **#1** | **光年梯** | `GNT80` | 月付 18元/120G；年付 89元/年（每月50G） | 晋级 34元/220G；专业 68元/450G；至尊 130元/月（流量待核实） | 想少花钱又想基础流量给得足的新手 | [测评](/reviews/guangnianti/) · <a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">官网</a> |
+| **#1** | **光年梯** | `GNT80` | 月付 18元/120G；年付 89元/年（每月50G） | 晋级 34元/220G；专业 68元/450G；至尊 130元/月（流量待核实） | 想少花钱又想基础流量给得足的新手 | [测评](/reviews/guangnianti/) · <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">官网</a> |
 | **#2** | **极连云** | `JLY888` | 月付 18元/100G；年付 96元/年（每月60G） | 进阶 32元/200G；旗舰 60元/500G；尊享 122元/1T；不限时 399元/600G | 想要月付/年付/不限时一站配齐，或有大流量需求 | [测评](/reviews/jilianyun/) · <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="noopener noreferrer sponsored">官网</a> |
 | **#3** | **快狸** | `kl888` | 月付基础 15元/50G | 小狸 22元/100G；灵狸 35元/250G；夜狸 95元/500G；天狸 180元/1T | 坚持纯月付、日常需要 100G–250G 的主力用户 | [测评](/reviews/kuaili/) · <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="noopener noreferrer sponsored">官网</a> |
 | #4 | 速界 | `sujie888` | 月付基础 15元/50G | 极速版 25元/130G；超速版 50元/260G；光速版 99元/550G；跃迁版 200元/1T | 想用 15 元月付试水或偏好 130G/260G 规整月付 | [测评](/reviews/sujie/) · <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="noopener noreferrer sponsored">官网</a> |

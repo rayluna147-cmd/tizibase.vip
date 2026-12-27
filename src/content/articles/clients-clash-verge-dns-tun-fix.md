@@ -121,7 +121,7 @@ autoProxy=true
 如果你改完上述五项，Clash Verge Rev 日志里还是不断刷红字，打开左侧「日志」切到 `Warning/Error` 级别看一眼：若出现 `unsupported proxy type` 或 YAML 字段校验失败，说明你用的客户端内核版本过低，或者机场下发的不是原生 Mihomo 配置。
 
 在预算不高、想先换一份标准订阅做对照排查时，可以优先参考 [梯子基地品牌数据库](/brands/) 中已完成套餐核对的几家低门槛起步方案（以下均为打折前原价，未完成本站独立晚高峰实测，建议先小包自测）：
-* 轻度排错或长期备用：可以看看排位第 1 的 <a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯</a>（限时年付小包 89 元/年每月 50G，月付基础 18 元 120G，优惠码 `GNT80`，详见[光年梯测评](/reviews/guangnianti/)）；
+* 轻度排错或长期备用：可以看看排位第 1 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯</a>（限时年付小包 89 元/年每月 50G，月付基础 18 元 120G，优惠码 `GNT80`，详见[光年梯测评](/reviews/guangnianti/)）；
 * 想同时兼顾月付、年付或不限时流量包：可以看排位第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="noopener noreferrer sponsored">极连云</a>（限时年付 96 元/年每月 60G，月付 18 元 100G 起，优惠码 `JLY888`，详见[极连云测评](/reviews/jilianyun/)）；
 * 只想花 15 元月付试水交叉排查：可以看排位第 3 的 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="noopener noreferrer sponsored">快狸</a>（15 元/月 50G 起，优惠码 `kl888`，详见[快狸测评](/reviews/kuaili/)）。
 

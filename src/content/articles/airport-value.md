@@ -71,7 +71,7 @@ relatedLinks:
 
 目前首批 6 家里，明确提供百元内限时年付小包的有两家，分别是排位 #1 的光年梯和排位 #2 的极连云：
 
-* 光年梯限时年付小包（首推）：原价 89 元/年，每月 50G 按月重置（全年总计 600G）。折合月费 7.42 元，原价单 GB 约 0.148 元。使用优惠码 `GNT80` 后总价更低。官网入口：<a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>，完整档案见[光年梯测评页](/reviews/guangnianti/)。
+* 光年梯限时年付小包（首推）：原价 89 元/年，每月 50G 按月重置（全年总计 600G）。折合月费 7.42 元，原价单 GB 约 0.148 元。使用优惠码 `GNT80` 后总价更低。官网入口：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer sponsored">光年梯官网</a>，完整档案见[光年梯测评页](/reviews/guangnianti/)。
 * 极连云限时年付套餐（首推）：原价 96 元/年，每月 60G 按月重置（全年总计 720G）。折合月费 8.00 元，原价单 GB 约 0.133 元。使用优惠码 `JLY888` 后同样可进一步减免。官网入口：<a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="noopener noreferrer sponsored">极连云官网</a>，完整档案见[极连云测评页](/reviews/jilianyun/)。
 
 这两款年付小包的算账逻辑非常清晰：极连云一年只比光年梯多收 7 块钱，但每个月多给 10G（一年多 120G），原价单 GB 从 0.148 元降到 0.133 元。如果你每个月用量稳稳卡在 30G–45G 之间，光年梯 89 元把总支出压到最低；如果你经常跑到 50G 边缘甚至偶尔要用到 55G，多花 7 块钱上极连云 96 元/年能省掉不少流量焦虑。
